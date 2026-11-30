@@ -1,0 +1,23 @@
+# RustFisher Notes
+
+> A personal space sharing insights on software development, AI workflows, and mindful personal growth.
+> Website: https://en.rustfisher.com/
+
+## Core Topics
+- AI & WebGL / 3D: Three.js mini-games, dynamic diorama scenes, model evaluations (GPT-6, Gemini, DeepSeek).
+- Software Engineering: Best practices, architecture, and dev tools.
+- Web & Frontend: Interactive demos, canvas rendering, performance.
+
+## Key Articles & Demos
+- [Evolving the 3D Rainy Night Convenience Store](https://en.rustfisher.com/evolving-3d-rainy-night-convenience-store/): Devlog of an interactive Three.js diorama with dynamic weather, animated cat, and billboard.
+- [AI Generates a 3D Rainy Night Convenience Store](https://en.rustfisher.com/rainy-store-gpt6-1sol-gemini3-8flash/): Side-by-side benchmark of Three.js implementations by GPT-6.1, Gemini 3.8 Flash, and DeepSeek.
+- [Turkey Run: 3D Escape Web Game](https://en.rustfisher.com/turkey-run-3d-thanksgiving-escape-game/): Casual 3D Thanksgiving stealth web game built with Three.js.
+- [Pelican Bike Demo AI Comparison](https://en.rustfisher.com/pelican-bike-demo202609-gpt6astra-gemini3-8flash-deepseek4-1flash/): AI generation comparison for a 3D pelican bike demo.
+
+## Interactive AI Web Demos
+- [Store Latest Demo](https://en.rustfisher.com/aiwebdemos/store-lastest/index.html): Full interactive convenience store scene with dynamic time/weather controls.
+- [Turkey Run Game](https://en.rustfisher.com/aiwebdemos/turkeyrun2026/): Playable 3D stealth escape web game.
+
+## Feeds & Sitemaps
+- Sitemap: https://en.rustfisher.com/sitemap.xml
+- RSS Feed: https://en.rustfisher.com/atom.xml

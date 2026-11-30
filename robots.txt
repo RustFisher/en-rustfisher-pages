@@ -1,0 +1,36 @@
+User-agent: *
+Allow: /
+Disallow: /xml/
+
+# Explicitly allow AI and LLM search/training crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Cohere-ai
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+Sitemap: https://en.rustfisher.com/sitemap.xml
