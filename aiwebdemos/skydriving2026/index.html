@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07141f" />
+    <title>天桥空降 · Skybridge Drop</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2030'/%3E%3Cpath d='M8 44h48M16 44V30m32 14V30M16 31h32M24 26l8-10 8 10' fill='none' stroke='%23ffb85c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-DeWM2sp-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DhyNA1i7.css">
+  </head>
+  <body class="overlay-active">
+    <div id="app">
+      <div id="stage"></div>
+
+      <div class="vignette"></div>
+
+      <div class="hud">
+        <header class="brand">
+          <span class="eyebrow">THREE.JS · VITE DEMO</span>
+          <h1>
+            <span class="brand-title" data-i18n="brandTitle">天桥空降</span>
+            <span class="brand-sub" data-i18n="brandSub">SKYBRIDGE DROP</span>
+          </h1>
+        </header>
+
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language / 语言">
+          <button type="button" data-lang="zh" class="active" aria-pressed="true">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <aside class="live-panel" aria-live="polite">
+          <div class="live-head">
+            <span class="signal"><i></i> LIVE</span>
+            <strong id="phaseLabel">待命</strong>
+          </div>
+          <div class="chips">
+            <div class="chip bridge">
+              <span data-i18n="chipBridge">桥面着陆</span>
+              <b id="countBridge">0</b>
+            </div>
+            <div class="chip water">
+              <span data-i18n="chipWater">落水</span>
+              <b id="countWater">0</b>
+            </div>
+            <div class="chip other">
+              <span data-i18n="chipOther">其他</span>
+              <b id="countOther">0</b>
+            </div>
+          </div>
+          <div class="progress"><i id="progressBar"></i></div>
+          <div class="meta" id="jumpMeta">0 / 8 已跳出</div>
+        </aside>
+
+        <div class="hint">
+          <span id="hintStart"></span>
+          <span><kbd>R</kbd> <span data-i18n="hintReset">重置</span></span>
+          <span data-i18n="hintDrag">拖拽旋转 · 滚轮缩放</span>
+        </div>
+
+        <div class="overlay" id="intro">
+          <div class="card intro-card">
+            <span class="eyebrow">MISSION BRIEFING · 01</span>
+            <h2>
+              <span class="card-title" data-i18n="introTitle">跨海大桥</span>
+              <span class="card-subtitle" data-i18n="introSub">高空跳伞</span>
+            </h2>
+            <p data-i18n="introBody">
+              飞机将以斜线航线穿越桥区，与大桥形成夹角。点击「开始飞行」后，
+              观察飞机接近桥面时按空格投放 8 名跳伞者；如果飞机飞出场景仍未跳伞，
+              本轮会自动结算。
+            </p>
+            <div class="legend">
+              <span><i class="dot bridge"></i><span class="legend-text" data-i18n="legendBridge">桥面 = 成功着陆</span></span>
+              <span><i class="dot water"></i><span class="legend-text" data-i18n="legendWater">水面 = 游泳状态</span></span>
+              <span><i class="dot other"></i><span class="legend-text" data-i18n="legendOther">救援船 = 其他</span></span>
+            </div>
+            <button class="start-btn" id="startBtn" type="button">
+              <span data-i18n="startFlight">开始飞行</span>
+              <kbd>SPACE</kbd>
+            </button>
+            <p class="fine" data-i18n="introFine">开始后按空格把握空降时机 · 空格每轮只触发一次空降 · R 重置</p>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="results">
+          <div class="card result-card">
+            <span class="eyebrow">MISSION COMPLETE</span>
+            <h2>
+              <span class="card-title" data-i18n="resultTitle">跳伞统计</span>
+              <span class="card-subtitle" data-i18n="resultSub">8 DIVERS ACCOUNTED FOR</span>
+            </h2>
+            <div class="result-grid">
+              <div class="result bridge">
+                <b id="rBridge">0</b>
+                <span data-i18n="resultBridge">成功降落桥面</span>
+              </div>
+              <div class="result water">
+                <b id="rWater">0</b>
+                <span data-i18n="resultWater">落入水中</span>
+              </div>
+              <div class="result other">
+                <b id="rOther">0</b>
+                <span data-i18n="resultOther">其他区域</span>
+              </div>
+              <div class="result skipped">
+                <b id="rSkipped">0</b>
+                <span data-i18n="resultSkipped">未跳伞</span>
+              </div>
+            </div>
+            <p class="summary" id="resultSummary"></p>
+            <button class="start-btn" id="restartBtn" type="button">
+              <span data-i18n="restart">再来一次</span>
+              <kbd>R</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
