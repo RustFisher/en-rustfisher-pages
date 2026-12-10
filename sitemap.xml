@@ -285,13 +285,6 @@
   </url>
   
   <url>
-    <loc>https://en.rustfisher.com/tags/Thanksgiving/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://en.rustfisher.com/tags/self-improvement/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -300,6 +293,13 @@
   
   <url>
     <loc>https://en.rustfisher.com/tags/dopamine/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://en.rustfisher.com/tags/Thanksgiving/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
