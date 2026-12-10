@@ -27,8 +27,8 @@
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7286632197002340"
       crossorigin="anonymous"
     ></script>
-    <script type="module" crossorigin src="./assets/index-B_5NBtXJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/style-Dbs61wsZ.css">
+    <script type="module" crossorigin src="./assets/index-Cpn0-x_a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-FuJx5Efk.css">
   </head>
   <body>
     <div id="app">
@@ -44,6 +44,7 @@
         <div class="hud__brand">
           <span class="hud__dot"></span>
           <span>ALPINE EDGE</span>
+          <span id="hudScene" class="hud__scene"></span>
           <span class="hud__rail"><span id="progressFill"></span></span>
         </div>
         <div class="hud__stats">
@@ -85,9 +86,9 @@
         <div class="title-screen__inner">
           <div class="brandline">
             <span class="brandline__mark">AE</span>
-            <span data-i18n="brand.series">ALPINE SERIES / 01</span>
+            <span id="brandSeries" data-i18n="brand.series">ALPINE SERIES / 01</span>
             <i></i>
-            <span data-i18n="brand.goldenHour">GOLDEN HOUR</span>
+            <span id="brandMood" data-i18n="brand.goldenHour">GOLDEN HOUR</span>
           </div>
 
           <h1 class="title">
@@ -103,6 +104,41 @@
             <span data-i18n="title.meta.reload">ZERO RELOAD</span>
           </div>
 
+          <div id="sceneSelect" class="scene-select" role="radiogroup" aria-label="Select scene">
+            <span class="scene-select__label" data-i18n="scene.label">SELECT SCENE</span>
+            <div class="scene-select__cards">
+              <button
+                type="button"
+                class="scene-card is-selected is-unlocked"
+                data-scene="canyon"
+                role="radio"
+                aria-checked="true"
+              >
+                <span class="scene-card__index">01</span>
+                <span class="scene-card__body">
+                  <span class="scene-card__name" data-i18n="scene.canyon.name"></span>
+                  <span class="scene-card__meta" data-i18n="scene.canyon.meta"></span>
+                </span>
+                <span class="scene-card__lock" data-i18n="scene.locked"></span>
+              </button>
+              <button
+                type="button"
+                class="scene-card is-locked"
+                data-scene="aurora"
+                role="radio"
+                aria-checked="false"
+                aria-disabled="true"
+              >
+                <span class="scene-card__index">02</span>
+                <span class="scene-card__body">
+                  <span class="scene-card__name" data-i18n="scene.aurora.name"></span>
+                  <span class="scene-card__meta" data-i18n="scene.aurora.meta"></span>
+                </span>
+                <span class="scene-card__lock" data-i18n="scene.locked"></span>
+              </button>
+            </div>
+          </div>
+
           <button id="startBtn" class="btn btn--primary" type="button">
             <span data-i18n="title.start">START RUN</span>
             <span class="btn__arrow">&#8594;</span>
@@ -113,7 +149,7 @@
 
         <aside class="title-screen__aside" aria-hidden="true">
           <div class="aside-coords">68&deg;14&prime;N<br />2,480 M</div>
-          <div class="aside-vertical" data-i18n="title.aside">CANYON MEGA RAMP &middot; 102 M</div>
+          <div id="titleAside" class="aside-vertical" data-i18n="title.aside">CANYON MEGA RAMP &middot; 102 M</div>
         </aside>
       </section>
 
@@ -152,6 +188,7 @@
 
           <div class="result-card__actions">
             <button id="againBtn" class="btn btn--primary" type="button" data-i18n="result.playAgain">PLAY AGAIN</button>
+            <button id="sceneBtn" class="btn btn--ghost" type="button" data-i18n="scene.select">SCENE SELECT</button>
             <button id="copyBtn" class="btn btn--ghost" type="button" data-i18n="result.copy">COPY RESULT</button>
           </div>
 
