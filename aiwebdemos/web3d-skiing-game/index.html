@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07111c" />
+    <meta
+      name="description"
+      content="ALPINE EDGE — an automated high-speed ski descent with a single-click cliff mega-ramp timing event."
+    />
+    <title>ALPINE EDGE — One Click. One Canyon.</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-75DW9T0QB0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-75DW9T0QB0');
+    </script>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7286632197002340"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" crossorigin src="./assets/index-CMgyQIeV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-Cp7OuekD.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene" aria-hidden="true"></div>
+
+      <div class="atmosphere" aria-hidden="true">
+        <div class="atmosphere__grain"></div>
+        <div id="speedFx" class="speed-fx"></div>
+        <div class="atmosphere__vignette"></div>
+      </div>
+
+      <header id="hud" class="hud is-hidden">
+        <div class="hud__brand">
+          <span class="hud__dot"></span>
+          <span>ALPINE EDGE</span>
+          <span class="hud__rail"><span id="progressFill"></span></span>
+        </div>
+        <div class="hud__stats">
+          <div class="hud__stat">
+            <span class="hud__label">SPEED</span>
+            <div class="hud__value"><b id="speedValue">0</b><small>km/h</small></div>
+          </div>
+          <span class="hud__divider"></span>
+          <div class="hud__stat">
+            <span class="hud__label">DISTANCE</span>
+            <div class="hud__value"><b id="distanceValue">0</b><small>m</small></div>
+          </div>
+          <span class="hud__divider hud__divider--lip"></span>
+          <div id="lipStat" class="hud__stat hud__stat--lip">
+            <span class="hud__label">LIP</span>
+            <div class="hud__value"><b id="lipValue">0</b><small>m</small></div>
+          </div>
+        </div>
+      </header>
+
+      <div id="timing" class="timing is-hidden" aria-hidden="true">
+        <div class="timing__ring timing__ring--target"></div>
+        <div id="shrinkRing" class="timing__ring timing__ring--shrink"></div>
+        <div class="timing__core"></div>
+        <div class="timing__copy">
+          <strong>CLICK AT THE RAMP EDGE!</strong>
+          <span id="timingSub">EDGE IN 24 m</span>
+        </div>
+      </div>
+
+      <div id="gradeFlash" class="grade-flash" aria-hidden="true"></div>
+
+      <div id="callout" class="callout" aria-hidden="true">
+        <strong id="calloutTitle"></strong>
+        <span id="calloutSub"></span>
+      </div>
+
+      <section id="titleScreen" class="screen title-screen">
+        <div class="title-screen__inner">
+          <div class="brandline">
+            <span class="brandline__mark">AE</span>
+            <span>ALPINE SERIES / 01</span>
+            <i></i>
+            <span>GOLDEN HOUR</span>
+          </div>
+
+          <h1 class="title">
+            <span>ALPINE</span>
+            <span class="title__accent">EDGE</span>
+          </h1>
+
+          <p class="title__tagline">The mountain gives you one line. One click.</p>
+
+          <div class="title__meta">
+            <span>AUTOMATED DESCENT</span>
+            <span>SINGLE-CLICK QTE</span>
+            <span>ZERO RELOAD</span>
+          </div>
+
+          <button id="startBtn" class="btn btn--primary" type="button">
+            <span>START RUN</span>
+            <span class="btn__arrow">&#8594;</span>
+          </button>
+
+          <p class="title__hint">Sound on recommended &middot; Click or tap once at the ramp edge</p>
+        </div>
+
+        <aside class="title-screen__aside" aria-hidden="true">
+          <div class="aside-coords">68&deg;14&prime;N<br />2,480 M</div>
+          <div class="aside-vertical">CANYON MEGA RAMP &middot; 102 M</div>
+        </aside>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen" aria-hidden="true">
+        <article id="resultCard" class="result-card" data-grade="PERFECT">
+          <div class="result-card__top">
+            <span>RUN COMPLETE</span>
+            <span id="resultRun">RUN 01</span>
+          </div>
+
+          <span class="result-card__eyebrow">TIMING GRADE</span>
+          <h2 id="resultGrade" class="result-card__grade">PERFECT</h2>
+          <p id="resultBlurb" class="result-card__blurb">
+            Edge release. The canyon never stood a chance.
+          </p>
+
+          <div class="result-card__stats">
+            <div class="result-card__stat">
+              <span>JUMP DISTANCE</span>
+              <b><strong id="resultDistance">0</strong><small>m</small></b>
+            </div>
+            <div class="result-card__stat">
+              <span>AIR TIME</span>
+              <b><strong id="resultAir">0.00</strong><small>s</small></b>
+            </div>
+            <div class="result-card__stat">
+              <span>FINAL SCORE</span>
+              <b><strong id="resultScore">0</strong></b>
+            </div>
+          </div>
+
+          <div class="result-card__rank">
+            <span>RANK</span>
+            <strong id="resultRank">Canyon Legend</strong>
+          </div>
+
+          <div class="result-card__actions">
+            <button id="againBtn" class="btn btn--primary" type="button">PLAY AGAIN</button>
+            <button id="copyBtn" class="btn btn--ghost" type="button">COPY RESULT</button>
+          </div>
+
+          <p class="result-card__hint">
+            <span class="result-card__hint--key">Press <kbd>Space</kbd> or <kbd>Enter</kbd> to replay</span>
+            <span class="result-card__hint--touch">Tap PLAY AGAIN to replay</span>
+          </p>
+
+          <div class="result-card__ad" aria-label="Advertisement">
+            <span class="result-card__ad-label">ADVERTISEMENT</span>
+            <!-- webdemo-2026-12-10 -->
+            <ins
+              class="adsbygoogle result-card__ad-unit"
+              data-ad-client="ca-pub-7286632197002340"
+              data-ad-slot="1978117332"
+              data-ad-format="auto"
+              data-full-width-responsive="true"
+            ></ins>
+          </div>
+        </article>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <div id="moreDemos" class="more-demos"></div>
+
+      <button
+        id="soundBtn"
+        class="sound-toggle"
+        type="button"
+        aria-label="Mute sound"
+        aria-pressed="false"
+      >
+        <svg
+          class="sound-toggle__icon sound-toggle__icon--on"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M18.2 6a8.5 8.5 0 0 1 0 12" />
+        </svg>
+        <svg
+          class="sound-toggle__icon sound-toggle__icon--off"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+          <path d="M16 9.5l5 5" />
+          <path d="M21 9.5l-5 5" />
+        </svg>
+        <span class="sound-toggle__label">SOUND</span>
+      </button>
+
+      <div id="flash" class="flash" aria-hidden="true"></div>
+    </div>
+
+    <noscript>This game requires JavaScript and WebGL to run.</noscript>
+  </body>
+</html>
