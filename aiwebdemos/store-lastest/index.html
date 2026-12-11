@@ -210,16 +210,34 @@
       flex-direction: column;
       align-items: stretch;
       gap: 4px;
-      padding: 7px 9px;
-      border-radius: 16px;
-      border: 1px solid rgba(79, 227, 255, 0.22);
-      background: rgba(9, 16, 28, 0.66);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+      padding: 10px 12px 9px;
+      border-radius: 3px 8px 4px 7px;
+      border: 1px solid rgba(92, 70, 44, 0.55);
+      background-color: #d9c9a8;
+      background-image: var(--paper-noise), linear-gradient(160deg, #efe4cd, #cdbb98);
+      background-size: 170px 170px, cover;
+      box-shadow: 0 10px 26px rgba(10, 5, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 250, 235, 0.4),
+        inset 0 0 24px rgba(120, 88, 50, 0.16);
+      color: #3c3122;
+      rotate: -0.55deg;
       opacity: 0;
       transform: translateY(-6px);
       animation: weather-in 0.6s ease 2.1s forwards;
+    }
+
+    .weather::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 28px;
+      width: 64px;
+      height: 20px;
+      background: rgba(207, 188, 148, 0.72);
+      border: 1px solid rgba(110, 84, 48, 0.2);
+      box-shadow: 0 2px 4px rgba(30, 18, 5, 0.22);
+      transform: rotate(-3deg);
+      pointer-events: none;
     }
 
     .atmo-row {
@@ -231,22 +249,20 @@
     .weather-label {
       width: 46px;
       flex: none;
-      color: rgba(191, 228, 255, 0.5);
-      font: 600 9px/1 -apple-system, BlinkMacSystemFont, "Segoe UI",
-        "Microsoft YaHei", sans-serif;
-      letter-spacing: 0.12em;
+      color: #7d6a4b;
+      font: 600 9px/1 "Palatino Linotype", Georgia, serif;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
     }
 
     .weather-btn {
       appearance: none;
       padding: 6px 9px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      background: transparent;
-      color: #a9c4d8;
-      font: 500 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI",
-        "Microsoft YaHei", sans-serif;
+      border: 1px solid rgba(90, 70, 45, 0.18);
+      border-radius: 3px 5px 4px 4px;
+      background: rgba(255, 250, 235, 0.16);
+      color: #4f402b;
+      font: 500 11px/1 Georgia, "Times New Roman", serif;
       letter-spacing: 0.02em;
       cursor: pointer;
       transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease,
@@ -254,19 +270,21 @@
     }
 
     .weather-btn:hover {
-      color: #eafffa;
-      background: rgba(79, 227, 255, 0.08);
+      color: #2f271a;
+      background: rgba(255, 250, 235, 0.5);
+      border-color: rgba(90, 70, 45, 0.32);
     }
 
     .weather-btn[aria-pressed="true"] {
-      color: #eafffa;
-      border-color: rgba(111, 255, 208, 0.55);
-      background: rgba(31, 156, 108, 0.24);
-      box-shadow: 0 0 12px rgba(87, 255, 207, 0.18);
+      color: #f2e7cf;
+      border-color: #33443a;
+      background: #394b3e;
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.32),
+        0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .weather-btn:focus-visible {
-      outline: 2px solid rgba(111, 255, 208, 0.85);
+      outline: 2px solid rgba(167, 128, 66, 0.95);
       outline-offset: 2px;
     }
 
@@ -340,7 +358,216 @@
       outline: 2px solid rgba(111, 255, 208, 0.85);
       outline-offset: 3px;
     }
-  </style>
+
+    /* ---------------- Pop-up book presentation ---------------- */
+    :root {
+      --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+    }
+
+    #paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.13;
+      mix-blend-mode: multiply;
+      background-image: var(--paper-noise);
+      background-size: 170px 170px;
+    }
+
+    #book-frame {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      box-sizing: border-box;
+      border: 18px solid #c9b592;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 1px rgba(92, 68, 42, 0.5),
+        inset 0 0 42px rgba(38, 22, 10, 0.42),
+        0 0 0 1px rgba(50, 34, 18, 0.4);
+    }
+
+    #book-frame::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 13px;
+      background: repeating-linear-gradient(
+        180deg,
+        #e4d6ba 0 2px,
+        #c6b28d 2px 3px
+      );
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .book-title {
+      position: fixed;
+      left: max(32px, env(safe-area-inset-left));
+      bottom: max(32px, env(safe-area-inset-bottom));
+      z-index: 20;
+      pointer-events: none;
+      padding: 10px 13px 9px;
+      color: #3d3224;
+      background-color: #d7c7a6;
+      background-image: var(--paper-noise);
+      background-size: 140px 140px;
+      border: 1px solid rgba(90, 68, 40, 0.42);
+      border-radius: 2px 5px 3px 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35),
+        inset 0 0 20px rgba(120, 90, 50, 0.15);
+      rotate: -0.5deg;
+      font-family: "Palatino Linotype", Georgia, serif;
+    }
+
+    .book-title strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+
+    .book-title span {
+      display: block;
+      margin-top: 4px;
+      font-size: 8px;
+      letter-spacing: 0.28em;
+      color: #7a6748;
+    }
+
+    #book-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      perspective: 2400px;
+      pointer-events: none;
+      transition: opacity 0.5s ease 1.35s;
+    }
+
+    .cover-half {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      backface-visibility: hidden;
+      background-color: #482827;
+      background-image: var(--paper-noise),
+        radial-gradient(circle at 40% 35%, #6b3b36, #2f1a1b 72%);
+      background-size: 190px 190px, cover;
+      box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.72);
+      transition: transform 1.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .cover-half::after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(214, 186, 132, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .cover-half.left {
+      transform-origin: left center;
+    }
+
+    .cover-half.right {
+      transform-origin: right center;
+    }
+
+    body.book-open .cover-half.left {
+      transform: rotateY(-105deg);
+    }
+
+    body.book-open .cover-half.right {
+      transform: rotateY(105deg);
+    }
+
+    body.book-open #book-intro {
+      opacity: 0;
+    }
+
+    .cover-title {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding: 8vw;
+      text-align: center;
+      color: #eadcc0;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .cover-kicker {
+      font: 600 10px/1 "Palatino Linotype", Georgia, serif;
+      letter-spacing: 0.32em;
+      color: #c7a878;
+    }
+
+    .cover-title strong {
+      font: 600 clamp(28px, 5vw, 64px) / 0.98 "Palatino Linotype", Georgia, serif;
+      letter-spacing: 0.08em;
+    }
+
+    .cover-sub {
+      font: 500 10px/1 "Palatino Linotype", Georgia, serif;
+      letter-spacing: 0.22em;
+      color: #b89c75;
+    }
+
+    .cover-stamp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      padding: 14px 18px;
+      border: 1px solid rgba(201, 173, 131, 0.55);
+      color: #c9ad83;
+      font: 600 12px/1.6 "Palatino Linotype", Georgia, serif;
+      letter-spacing: 0.24em;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .cover-stamp em {
+      font-style: normal;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: #9f8662;
+    }
+
+    @media (max-width: 640px) {
+      #book-frame {
+        border-width: 10px;
+      }
+
+      .book-title {
+        left: 18px;
+        bottom: 22px;
+        padding: 7px 10px;
+      }
+
+      .book-title strong {
+        font-size: 11px;
+      }
+
+      .weather-btn {
+        font-size: 10px;
+        padding: 6px 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #book-intro {
+        display: none;
+      }
+    }  </style>
 </head>
 <body data-time="night" data-weather="rain">
   <div id="sky" aria-hidden="true">
@@ -354,7 +581,27 @@
   </div>
 
   <div id="vignette"></div>
+  <div id="paper-grain" aria-hidden="true"></div>
+  <div id="book-frame" aria-hidden="true"></div>
   <div id="fade"></div>
+
+  <div id="book-intro" aria-hidden="true">
+    <div class="cover-half left">
+      <div class="cover-title">
+        <span class="cover-kicker">A POP-UP DIORAMA</span>
+        <strong>RAINY<br />NIGHT STORE</strong>
+        <span class="cover-sub">RUSTFISHER · No.001</span>
+      </div>
+    </div>
+    <div class="cover-half right">
+      <div class="cover-stamp">OPEN<br /><em>the page</em></div>
+    </div>
+  </div>
+
+  <div class="book-title" aria-hidden="true">
+    <strong>RAINY NIGHT STORE</strong>
+    <span>A POP-UP DIORAMA</span>
+  </div>
 
   <div class="weather" role="group" aria-label="Scene atmosphere">
     <div class="atmo-row" role="group" aria-label="Time">

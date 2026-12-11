@@ -294,6 +294,12 @@ const clock = new THREE.Clock();
 const fadeEl = document.getElementById('fade');
 let firstFrame = true;
 
+setTimeout(() => document.body.classList.add('book-open'), 650);
+setTimeout(() => {
+  const intro = document.getElementById('book-intro');
+  if (intro) intro.remove();
+}, 3000);
+
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
 

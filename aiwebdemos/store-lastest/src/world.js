@@ -12,6 +12,7 @@ import { buildCustomer } from './customer.js';
 import { buildTrafficLight } from './trafficLight.js';
 import { createCar } from './car.js';
 import { createCrow } from './crow.js';
+import { createBook } from './book.js';
 import { Assembly } from './assembly.js';
 import { createRain } from './rain.js';
 import { createEnvironment } from './environment.js';
@@ -58,6 +59,8 @@ export function buildWorld(scene, renderer) {
   scene.add(fill);
 
   /* ---------------- 建模 ---------------- */
+  createBook(scene);
+
   const builder = new Builder();
   buildGround(builder);
   const storeRefs = buildStore(builder);
