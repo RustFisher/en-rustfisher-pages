@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#bfe4fb" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>树枝小鸟 · Birds on Branches</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-75DW9T0QB0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-75DW9T0QB0');
+    </script>
+    <script type="module" crossorigin src="./assets/index-CRS-G1Q0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-kU4WvY0U.css">
+  </head>
+  <body>
+    <canvas id="game" aria-label="树枝小鸟游戏画布"></canvas>
+
+    <a
+      class="more-link"
+      id="moreLink"
+      href="https://blog.rustfisher.com/ai/ai-demos-summary/"
+      target="_blank"
+      rel="noopener"
+      aria-label="查看更多 Web Demo"
+      title="查看更多 Web Demo"
+    >更多</a>
+    <div class="overlay" id="startOverlay">
+      <div class="panel">
+        <p class="kicker">BIRDS ON BRANCHES</p>
+        <h1>树枝小鸟</h1>
+        <p class="desc">点击或划动赶走小鸟，<br />别让树枝被压断。</p>
+        <button id="startBtn" class="btn" type="button">开始游戏</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="gameOverOverlay">
+      <div class="panel">
+        <p class="kicker">GAME OVER</p>
+        <h2>树枝断了！</h2>
+        <div class="stats">
+          <div><span>本局存活</span><strong id="statTime">0.0s</strong></div>
+          <div><span>历史最佳</span><strong id="statBest">0.0s</strong></div>
+          <div><span>赶走小鸟</span><strong id="statBirds">0</strong></div>
+        </div>
+        <button id="restartBtn" class="btn" type="button">再来一局</button>
+      </div>
+    </div>
+
+  </body>
+</html>
