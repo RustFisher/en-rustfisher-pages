@@ -114,9 +114,9 @@
       gtag('js', new Date());
       gtag('config', 'G-75DW9T0QB0');
     </script>
-    <script type="module" crossorigin src="./assets/index-DJzCrQU5.js"></script>
+    <script type="module" crossorigin src="./assets/index-D_ZQIG_u.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-vendor-DVzc1x3G.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Ba06FFEM.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-B1-fivVY.css">
   </head>
   <body>
     <div id="app">
@@ -203,6 +203,7 @@
           <span class="hud-pill" id="hud-time">清晨 · Dawn</span>
           <span class="hud-pill" id="hud-mode">徒手探索</span>
           <span class="hud-pill accent hidden" id="hud-crouch">蹲伏潜行</span>
+          <span class="hud-pill accent hidden" id="hud-drone-battery">续航: 30s</span>
           <span class="hud-pill warn hidden" id="hud-alert">鸟类警觉!</span>
         </div>
         <div class="hud-pill-group">
@@ -310,6 +311,35 @@
             <button id="btn-close-compendium" class="btn-ghost">关闭</button>
           </div>
           <div id="compendium-grid" class="compendium-grid"></div>
+        </div>
+      </div>
+
+      <!-- 无人机起飞推广弹窗 -->
+      <div id="drone-unlock-modal" class="modal-backdrop hidden">
+        <div class="drone-card">
+          <h2 id="drone-modal-title">起飞静音无人机</h2>
+          <p id="drone-modal-desc" class="drone-desc">
+            静音无人机可低惊扰贴近鸟群并自由空中抓拍。每次起飞需观看 3 秒站内精选推荐，单次续航 30 秒，电量耗尽后自动返航。
+          </p>
+          <div id="drone-promo-box" class="drone-promo-box">
+            <div class="promo-badge" id="drone-promo-badge">站内精选 · Sponsored</div>
+            <div class="promo-title" id="drone-promo-title">RustFisher Web3D 互动场景合集</div>
+            <div class="promo-sub" id="drone-promo-sub">更多 Three.js 轻量小游戏：雨夜便利店、3D 滑雪、锦鲤池喂鱼与树枝小鸟，打开即玩。</div>
+            <a
+              id="drone-promo-link"
+              class="promo-link"
+              href="https://blog.rustfisher.com/ai/ai-demos-summary/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >浏览全部 Web3D Demo →</a>
+          </div>
+          <div id="drone-countdown-bar" class="drone-countdown hidden">
+            <span id="drone-countdown-text">正在准备起飞... 3s</span>
+          </div>
+          <div class="result-actions">
+            <button id="btn-drone-watch" class="btn-primary" type="button">观看 3 秒起飞</button>
+            <button id="btn-drone-cancel" class="btn-ghost" type="button">返回继续观鸟</button>
+          </div>
         </div>
       </div>
 
