@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Leonida Wetland Birding — 2.5D Birdwatching &amp; Photography</title>
+    <title>FeatherLens — 2.5D Birdwatching &amp; Wildlife Photography</title>
     <meta
       name="description"
-      content="Explore a 2.5D South Florida mangrove wetland in Three.js. Study 9 bird species—including V-formation geese and raptors—with binoculars, drone, and telephoto camera."
+      content="Explore 2.5D natural habitats in Three.js. Study 9 bird species—including V-formation geese and raptors—with binoculars, silent drone, and telephoto camera."
     />
     <meta
       name="keywords"
-      content="Web3D birdwatching, wildlife photography game, GTA 6 bird photography, Three.js 2.5D diorama, Leonida Wetlands, Osprey, Peregrine Falcon, Bald Eagle, Canada Goose, RustFisher"
+      content="FeatherLens, 羽镜, Web3D birdwatching, wildlife photography game, GTA 6 bird photography, Three.js 2.5D diorama, Osprey, Peregrine Falcon, Bald Eagle, RustFisher"
     />
     <meta name="author" content="RustFisher" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -24,7 +24,7 @@
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RustFisher AI Web Demos" />
-    <meta property="og:title" content="Leonida Wetland Birding — 2.5D Birdwatching &amp; Photography" />
+    <meta property="og:title" content="FeatherLens — 2.5D Birdwatching &amp; Wildlife Photography" />
     <meta
       property="og:description"
       content="A 2.5D layered diorama birdwatching and wildlife photography web experience inspired by GTA 6. Study 9 species including V-formation geese and raptors, fly a silent drone, and shoot scored telephoto photos."
@@ -37,7 +37,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Leonida Wetland Birding — 2.5D Birdwatching &amp; Photography" />
+    <meta name="twitter:title" content="FeatherLens — 2.5D Birdwatching &amp; Wildlife Photography" />
     <meta
       name="twitter:description"
       content="Explore a 2.5D South Florida mangrove wetland, study 9 bird species including raptors and V-formation geese, and shoot scored telephoto wildlife photos in your browser."
@@ -51,8 +51,8 @@
         "@graph": [
           {
             "@type": "WebApplication",
-            "name": "Leonida Wetland Birding — 2.5D Birdwatching & Wildlife Photography",
-            "alternateName": "Leonida 湿地生态观鸟与摄影",
+            "name": "FeatherLens — 2.5D Birdwatching & Wildlife Photography",
+            "alternateName": "羽镜 — 2.5D 生态观鸟与摄影",
             "url": "https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/",
             "image": "https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg",
             "screenshot": "https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg",
@@ -79,7 +79,7 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "How do you play Leonida Wetland Birding?",
+                "name": "How do you play FeatherLens?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Use WASD (or touch joystick on mobile) to walk along the boardwalk, press C to crouch, press 2 for binoculars to study and unlock species, press 3 for the telephoto camera (with AF/MF focus, aperture, exposure, and film filters), and press 4 to fly the silent drone after unlocking 2 species."
@@ -114,17 +114,17 @@
       gtag('js', new Date());
       gtag('config', 'G-75DW9T0QB0');
     </script>
-    <script type="module" crossorigin src="./assets/index-CYEyhQnx.js"></script>
+    <script type="module" crossorigin src="./assets/index-DJzCrQU5.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-vendor-DVzc1x3G.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-EWl16xl0.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Ba06FFEM.css">
   </head>
   <body>
     <div id="app">
       <canvas id="scene-canvas"></canvas>
 
       <!-- 供搜索引擎与 AI 摘要索引的语义化说明 -->
-      <section class="sr-only" aria-label="About Leonida Wetland Birding">
-        <h2>Leonida Wetland Birding — Web3D Birdwatching &amp; Wildlife Photography</h2>
+      <section class="sr-only" aria-label="About FeatherLens">
+        <h2>FeatherLens — Web3D Birdwatching &amp; Wildlife Photography</h2>
         <p>
           An interactive Three.js 2.5D layered diorama birdwatching and wildlife photography web game inspired by GTA 6.
           Discover and photograph 9 species: Roseate Spoonbill (粉红琵鹭), Great Egret (大白鹭), Brown Pelican (褐鹈鹕),
@@ -137,7 +137,20 @@
 
       <!-- 望远镜双筒遮罩 (pointer-events: none) -->
       <div id="binoculars-overlay" class="overlay-mask hidden">
-        <div class="bino-vignette"></div>
+        <svg class="bino-mask-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="bino-feather" cx="50%" cy="50%" r="50%">
+              <stop offset="82%" stop-color="#000000" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </radialGradient>
+            <mask id="bino-cutout">
+              <rect width="1600" height="900" fill="#ffffff" />
+              <circle cx="615" cy="450" r="345" fill="url(#bino-feather)" />
+              <circle cx="985" cy="450" r="345" fill="url(#bino-feather)" />
+            </mask>
+          </defs>
+          <rect width="1600" height="900" fill="rgba(4, 8, 7, 0.94)" mask="url(#bino-cutout)" />
+        </svg>
         <div class="bino-reticle">
           <svg viewBox="0 0 120 120" class="reticle-svg">
             <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-dasharray="4 4" />
@@ -148,6 +161,7 @@
             <line x1="78" y1="60" x2="100" y2="60" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" />
             <circle cx="60" cy="60" r="2" fill="#fff" />
           </svg>
+          <div id="bino-zoom-readout" class="bino-zoom">3.0x</div>
           <div id="study-target-label" class="target-label hidden"></div>
         </div>
       </div>
@@ -204,6 +218,12 @@
         </div>
       </div>
 
+      <!-- 望远镜参数快捷提示 -->
+      <div id="bino-controls-hint" class="hud-cam-params hidden">
+        <span>[滚轮] 调节倍率</span>
+        <span>[左键长按] 研究解锁图鉴</span>
+      </div>
+
       <!-- 相机参数快捷提示（仅相机模式显示） -->
       <div id="camera-controls-hint" class="hud-cam-params hidden">
         <span>[滚轮] 变焦</span>
@@ -238,7 +258,7 @@
             >更多</a>
             <button id="btn-start-lang" class="btn-ghost btn-sm" type="button">中 / EN</button>
           </div>
-          <h1 id="start-title">Leonida 湿地生态观鸟</h1>
+          <h1 id="start-title">羽镜 · 生态观鸟</h1>
           <p class="subtitle" id="start-subtitle">2.5D 伪 3D 卡片叠放 · 生态摄影体验</p>
           <div class="start-tips">
             <p id="start-tip-1">• 用 <strong>望远镜 [2]</strong> 远距离搜寻并长按左键「研究」解锁鸟类</p>
@@ -284,7 +304,7 @@
         <div class="compendium-card">
           <div class="compendium-header">
             <div>
-              <h2>Leonida 湿地鸟类图鉴</h2>
+              <h2>羽镜 · 鸟类图鉴</h2>
               <p class="compendium-sub">按 Tab 键或点击关闭返回保护区</p>
             </div>
             <button id="btn-close-compendium" class="btn-ghost">关闭</button>
