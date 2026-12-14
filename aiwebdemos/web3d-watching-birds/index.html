@@ -1,42 +1,46 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web3D 生态观鸟与摄影 — Leonida 湿地保护区 | Birdwatching & Wildlife Photography</title>
+    <title>Leonida Wetland Birding — 2.5D Birdwatching &amp; Photography</title>
     <meta
       name="description"
-      content="灵感源自 GTA 6 观鸟玩法的 Web3D 生态观鸟与长焦摄影体验。在 2.5D 伪 3D 卡片叠放的雷奥尼达湿地保护区中，使用望远镜研究解锁 5 种湿地鸟类，潜行接近并用长焦相机调参抓拍高分大片。"
+      content="Explore a 2.5D South Florida mangrove wetland in Three.js. Study 9 bird species—including V-formation geese and raptors—with binoculars, drone, and telephoto camera."
     />
     <meta
       name="keywords"
-      content="Web3D, 观鸟游戏, 生态摄影, GTA 6 拍鸟, Three.js, 2.5D Diorama, Birdwatching Game, Wildlife Photography Simulator, Leonida Wetlands"
+      content="Web3D birdwatching, wildlife photography game, GTA 6 bird photography, Three.js 2.5D diorama, Leonida Wetlands, Osprey, Peregrine Falcon, Bald Eagle, Canada Goose, RustFisher"
     />
     <meta name="author" content="RustFisher" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
-    <link rel="alternate" hreflang="en" href="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
-    <link rel="alternate" hreflang="x-default" href="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314201c'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%234ade80' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f9a8d4'/%3E%3C/svg%3E"
+    />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Leonida Wetland Birding — Web3D Birdwatching & Photography" />
+    <meta property="og:site_name" content="RustFisher AI Web Demos" />
+    <meta property="og:title" content="Leonida Wetland Birding — 2.5D Birdwatching &amp; Photography" />
     <meta
       property="og:description"
-      content="A 2.5D layered diorama birdwatching and wildlife photography web experience inspired by GTA 6. Study species with binoculars, sneak closer, and capture scored telephoto shots."
+      content="A 2.5D layered diorama birdwatching and wildlife photography web experience inspired by GTA 6. Study 9 species including V-formation geese and raptors, fly a silent drone, and shoot scored telephoto photos."
     />
     <meta property="og:url" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
     <meta property="og:image" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image:alt" content="Golden-hour mangrove wetland horizon in Leonida Wetland Birding" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Leonida Wetland Birding — Web3D Birdwatching & Photography" />
+    <meta name="twitter:title" content="Leonida Wetland Birding — 2.5D Birdwatching &amp; Photography" />
     <meta
       name="twitter:description"
-      content="Explore a 2.5D South Florida mangrove wetland, study 5 bird species with binoculars, and shoot scored telephoto wildlife photos in your browser."
+      content="Explore a 2.5D South Florida mangrove wetland, study 9 bird species including raptors and V-formation geese, and shoot scored telephoto wildlife photos in your browser."
     />
     <meta name="twitter:image" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg" />
 
@@ -47,20 +51,28 @@
         "@graph": [
           {
             "@type": "WebApplication",
-            "name": "Leonida Wetland Birding — Web3D Birdwatching & Wildlife Photography",
+            "name": "Leonida Wetland Birding — 2.5D Birdwatching & Wildlife Photography",
             "alternateName": "Leonida 湿地生态观鸟与摄影",
             "url": "https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/",
+            "image": "https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg",
+            "screenshot": "https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg",
             "applicationCategory": "GameApplication",
             "genre": ["Simulation", "Wildlife Photography", "Birdwatching"],
-            "operatingSystem": "Any (Modern Web Browser with WebGL)",
-            "inLanguage": ["zh-CN", "en"],
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires WebGL and JavaScript",
+            "inLanguage": ["en", "zh-CN"],
             "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
             "author": {
               "@type": "Person",
               "name": "RustFisher",
               "url": "https://en.rustfisher.com/"
             },
-            "description": "An interactive Three.js 2.5D layered diorama birdwatching and telephoto wildlife photography web game inspired by GTA 6's bird photography mechanics, featuring binocular study, stealth crouching, time-of-day lighting, bokeh depth-of-field, spatial bird calls, and an IndexedDB compendium."
+            "description": "An interactive Three.js 2.5D layered diorama birdwatching and telephoto wildlife photography web game inspired by GTA 6's bird photography mechanics, featuring 9 species (wetland waders, nocturnal owls, V-formation Canada Geese, and soaring raptors), binocular study, stealth crouching, silent drone mode, manual/auto focus, photo filters, spatial audio, and an IndexedDB compendium."
           },
           {
             "@type": "FAQPage",
@@ -70,7 +82,7 @@
                 "name": "How do you play Leonida Wetland Birding?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Use WASD to walk along the wetland boardwalk, press C to crouch and reduce your disturbance radius, press 2 for binoculars (hold left-click to study and unlock species), and press 3 for the telephoto camera to adjust zoom, aperture, exposure, and take scored wildlife photos."
+                  "text": "Use WASD (or touch joystick on mobile) to walk along the boardwalk, press C to crouch, press 2 for binoculars to study and unlock species, press 3 for the telephoto camera (with AF/MF focus, aperture, exposure, and film filters), and press 4 to fly the silent drone after unlocking 2 species."
                 }
               },
               {
@@ -78,7 +90,7 @@
                 "name": "Which bird species can be photographed in this Web3D demo?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Five South Florida wetland and coastal species: Roseate Spoonbill (Platalea ajaja), Great Egret (Ardea alba), Brown Pelican (Pelecanus occidentalis), Laughing Gull (Leucophaeus atricilla), and the nocturnal Barred Owl (Strix varia) active at dusk and night."
+                  "text": "Nine wetland, coastal, and aerial species: Roseate Spoonbill (Platalea ajaja), Great Egret (Ardea alba), Brown Pelican (Pelecanus occidentalis), Laughing Gull (Leucophaeus atricilla), nocturnal Barred Owl (Strix varia), V-formation Canada Goose (Branta canadensis), Osprey (Pandion haliaetus), Peregrine Falcon (Falco peregrinus), and Bald Eagle (Haliaeetus leucocephalus)."
                 }
               },
               {
@@ -102,8 +114,9 @@
       gtag('js', new Date());
       gtag('config', 'G-75DW9T0QB0');
     </script>
-    <script type="module" crossorigin src="./assets/index-DqfqEttw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-wX17tCCK.css">
+    <script type="module" crossorigin src="./assets/index-CYEyhQnx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-vendor-DVzc1x3G.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-EWl16xl0.css">
   </head>
   <body>
     <div id="app">
@@ -111,11 +124,14 @@
 
       <!-- 供搜索引擎与 AI 摘要索引的语义化说明 -->
       <section class="sr-only" aria-label="About Leonida Wetland Birding">
-        <h2>Leonida 湿地生态观鸟与摄影 · Leonida Wetland Birding</h2>
+        <h2>Leonida Wetland Birding — Web3D Birdwatching &amp; Wildlife Photography</h2>
         <p>
-          基于 Three.js 构建的 2.5D 伪 3D 卡片叠放生态观鸟与摄影网页应用，灵感源自 GTA 6 观鸟玩法。
-          包含粉红琵鹭（Roseate Spoonbill）、大白鹭（Great Egret）、褐鹈鹕（Brown Pelican）、笑鸥（Laughing Gull）与夜行性横斑林鸮（Barred Owl）。
-          支持望远镜研究解锁、蹲伏潜行、长焦景深与曝光调节、构图遮挡自动评分以及 IndexedDB 生态图鉴存档。
+          An interactive Three.js 2.5D layered diorama birdwatching and wildlife photography web game inspired by GTA 6.
+          Discover and photograph 9 species: Roseate Spoonbill (粉红琵鹭), Great Egret (大白鹭), Brown Pelican (褐鹈鹕),
+          Laughing Gull (笑鸥), nocturnal Barred Owl (横斑林鸮), V-formation Canada Goose (加拿大雁),
+          Osprey (鱼鹰), Peregrine Falcon (游隼), and Bald Eagle (白头海雕).
+          Features binocular study, stealth crouching, silent drone flight, AF/MF telephoto lens with bokeh and filters,
+          4-criteria photo scoring, spatial audio, mobile touch controls, and IndexedDB compendium persistence.
         </p>
       </section>
 
@@ -155,6 +171,7 @@
             <span id="cam-aperture">f/2.8</span>
             <span id="cam-focus">AF 15.0m</span>
             <span id="cam-exposure">EV 0.0</span>
+            <span id="cam-filter">原色</span>
             <span id="cam-breath" class="breath-tag">SHIFT 屏息</span>
           </div>
         </div>
@@ -192,6 +209,8 @@
         <span>[滚轮] 变焦</span>
         <span>[Z/X] 曝光 -/+</span>
         <span>[F/G] 光圈 -/+</span>
+        <span>[M] AF/MF · [[/]] 对焦</span>
+        <span>[V] 滤镜</span>
         <span>[Shift] 屏息稳像</span>
         <span>[左键] 快门拍摄</span>
       </div>
@@ -249,8 +268,12 @@
             <div class="score-total"><span>综合评分</span><strong id="score-total">0</strong></div>
           </div>
           <div class="result-actions">
+            <label class="watermark-opt">
+              <input type="checkbox" id="chk-watermark" checked />
+              <span id="lbl-watermark">添加生态摄影参数水印边框</span>
+            </label>
             <button id="btn-save-compendium" class="btn-primary">存入图鉴封面</button>
-            <button id="btn-download-photo" class="btn-secondary">导出 PNG</button>
+            <button id="btn-download-photo" class="btn-secondary">导出 JPG</button>
             <button id="btn-close-result" class="btn-ghost">继续拍摄</button>
           </div>
         </div>
@@ -267,6 +290,25 @@
             <button id="btn-close-compendium" class="btn-ghost">关闭</button>
           </div>
           <div id="compendium-grid" class="compendium-grid"></div>
+        </div>
+      </div>
+
+      <!-- 移动端触屏控制层 -->
+      <div id="mobile-controls" class="mobile-controls hidden">
+        <div id="joy-zone" class="joy-zone">
+          <div id="joy-knob" class="joy-knob"></div>
+        </div>
+        <div class="mobile-actions">
+          <div class="mobile-row">
+            <button id="m-btn-zoom-out" class="m-btn" type="button">-</button>
+            <button id="m-btn-zoom-in" class="m-btn" type="button">+</button>
+            <button id="m-btn-time" class="m-btn" type="button">T</button>
+          </div>
+          <div class="mobile-row">
+            <button id="m-btn-crouch" class="m-btn" type="button">C</button>
+            <button id="m-btn-mode" class="m-btn" type="button">Mode</button>
+            <button id="m-btn-action" class="m-btn primary" type="button">●</button>
+          </div>
         </div>
       </div>
     </div>
