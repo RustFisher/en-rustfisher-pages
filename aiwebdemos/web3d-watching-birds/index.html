@@ -114,7 +114,7 @@
       gtag('js', new Date());
       gtag('config', 'G-75DW9T0QB0');
     </script>
-    <script type="module" crossorigin src="./assets/index-Mcw-lF4j.js"></script>
+    <script type="module" crossorigin src="./assets/index-CN9NqwjQ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-vendor-DbxE9EuQ.js">
     <link rel="stylesheet" crossorigin href="./assets/index-B1-fivVY.css">
   </head>
@@ -139,14 +139,15 @@
       <div id="binoculars-overlay" class="overlay-mask hidden">
         <svg class="bino-mask-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <radialGradient id="bino-feather" cx="50%" cy="50%" r="50%">
-              <stop offset="82%" stop-color="#000000" />
-              <stop offset="100%" stop-color="#ffffff" />
-            </radialGradient>
+            <filter id="bino-blur" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="18" />
+            </filter>
             <mask id="bino-cutout">
               <rect width="1600" height="900" fill="#ffffff" />
-              <circle cx="615" cy="450" r="345" fill="url(#bino-feather)" />
-              <circle cx="985" cy="450" r="345" fill="url(#bino-feather)" />
+              <g filter="url(#bino-blur)">
+                <circle cx="620" cy="450" r="330" fill="#000000" />
+                <circle cx="980" cy="450" r="330" fill="#000000" />
+              </g>
             </mask>
           </defs>
           <rect width="1600" height="900" fill="rgba(4, 8, 7, 0.94)" mask="url(#bino-cutout)" />
