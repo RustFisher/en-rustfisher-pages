@@ -114,9 +114,9 @@
       gtag('js', new Date());
       gtag('config', 'G-75DW9T0QB0');
     </script>
-    <script type="module" crossorigin src="./assets/index-CN9NqwjQ.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-vendor-DbxE9EuQ.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B1-fivVY.css">
+    <script type="module" crossorigin src="./assets/index-DHwYYCP8.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-vendor-CowHOq7v.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-OaHbwJv_.css">
   </head>
   <body>
     <div id="app">
@@ -201,6 +201,7 @@
       <!-- 顶部状态栏 -->
       <div id="hud-top">
         <div class="hud-pill-group">
+          <button class="hud-pill hud-lang-btn" id="btn-scene" type="button">岭南红树林滩涂</button>
           <span class="hud-pill" id="hud-time">清晨 · Dawn</span>
           <span class="hud-pill" id="hud-mode">徒手探索</span>
           <span class="hud-pill accent hidden" id="hud-crouch">蹲伏潜行</span>
@@ -262,6 +263,10 @@
           </div>
           <h1 id="start-title">羽镜 · 生态观鸟</h1>
           <p class="subtitle" id="start-subtitle">2.5D 伪 3D 卡片叠放 · 生态摄影体验</p>
+          <div class="scene-selector" id="scene-selector">
+            <button type="button" class="scene-btn active" data-scene="lingnan" id="btn-pick-lingnan">岭南红树林滩涂</button>
+            <button type="button" class="scene-btn" data-scene="leonida" id="btn-pick-leonida">美洲雷奥尼达湾</button>
+          </div>
           <div class="start-tips">
             <p id="start-tip-1">• 用 <strong>望远镜 [2]</strong> 远距离搜寻并长按左键「研究」解锁鸟类</p>
             <p id="start-tip-2">• 按 <strong>[C] 蹲伏</strong> 放轻脚步接近，避免惊飞鸟群</p>
