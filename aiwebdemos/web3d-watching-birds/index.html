@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web3D 生态观鸟与摄影 — Leonida 湿地保护区</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-75DW9T0QB0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-75DW9T0QB0');
+    </script>
+    <script type="module" crossorigin src="./assets/index-DJ2KF3XY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-aBYyx0CD.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- 望远镜双筒遮罩 (pointer-events: none) -->
+      <div id="binoculars-overlay" class="overlay-mask hidden">
+        <div class="bino-vignette"></div>
+        <div class="bino-reticle">
+          <svg viewBox="0 0 120 120" class="reticle-svg">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-dasharray="4 4" />
+            <circle id="study-progress-ring" cx="60" cy="60" r="52" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)" />
+            <line x1="60" y1="20" x2="60" y2="42" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" />
+            <line x1="60" y1="78" x2="60" y2="100" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" />
+            <line x1="20" y1="60" x2="42" y2="60" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" />
+            <line x1="78" y1="60" x2="100" y2="60" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" />
+            <circle cx="60" cy="60" r="2" fill="#fff" />
+          </svg>
+          <div id="study-target-label" class="target-label hidden"></div>
+        </div>
+      </div>
+
+      <!-- 相机取景器遮罩 (pointer-events: none) -->
+      <div id="camera-overlay" class="overlay-mask hidden">
+        <div class="viewfinder-frame">
+          <div class="vf-corner tl"></div>
+          <div class="vf-corner tr"></div>
+          <div class="vf-corner bl"></div>
+          <div class="vf-corner br"></div>
+          <div class="vf-af-box" id="af-box"></div>
+          <div class="vf-grid">
+            <div class="vf-line-v1"></div>
+            <div class="vf-line-v2"></div>
+            <div class="vf-line-h1"></div>
+            <div class="vf-line-h2"></div>
+          </div>
+          <div class="vf-bottom-bar">
+            <span id="cam-focal">50mm</span>
+            <span id="cam-aperture">f/2.8</span>
+            <span id="cam-focus">AF 15.0m</span>
+            <span id="cam-exposure">EV 0.0</span>
+            <span id="cam-breath" class="breath-tag">SHIFT 屏息</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 普通准星 -->
+      <div id="default-crosshair" class="crosshair-dot"></div>
+
+      <!-- 快门闪光 -->
+      <div id="shutter-flash" class="shutter-flash"></div>
+
+      <!-- 顶部状态栏 -->
+      <div id="hud-top">
+        <div class="hud-pill-group">
+          <span class="hud-pill" id="hud-time">清晨 · Dawn</span>
+          <span class="hud-pill" id="hud-mode">徒手探索</span>
+          <span class="hud-pill accent hidden" id="hud-crouch">蹲伏潜行</span>
+          <span class="hud-pill warn hidden" id="hud-alert">鸟类警觉!</span>
+        </div>
+        <div class="hud-pill-group">
+          <span class="hud-pill" id="hud-compendium-count">图鉴: 0 / 5</span>
+        </div>
+      </div>
+
+      <!-- 相机参数快捷提示（仅相机模式显示） -->
+      <div id="camera-controls-hint" class="hud-cam-params hidden">
+        <span>[滚轮] 变焦</span>
+        <span>[Z/X] 曝光 -/+</span>
+        <span>[F/G] 光圈 -/+</span>
+        <span>[Shift] 屏息稳像</span>
+        <span>[左键] 快门拍摄</span>
+      </div>
+
+      <!-- 右下角操作指南 -->
+      <div id="hud-controls">
+        <div><kbd>WASD</kbd> 移动 · <kbd>C</kbd> 蹲伏</div>
+        <div><kbd>1</kbd> 徒手 · <kbd>2</kbd> 望远镜 · <kbd>3</kbd> 相机</div>
+        <div><kbd>T</kbd> 切换时段 · <kbd>Tab</kbd> 生态图鉴</div>
+      </div>
+
+      <!-- Toast 提示容器 -->
+      <div id="toast-container"></div>
+
+      <!-- 入场遮罩 -->
+      <div id="start-overlay" class="modal-backdrop">
+        <div class="start-card">
+          <h1>Leonida 湿地生态观鸟</h1>
+          <p class="subtitle">2.5D 伪 3D 卡片叠放 · 生态摄影体验</p>
+          <div class="start-tips">
+            <p>• 用 <strong>望远镜 [2]</strong> 远距离搜寻并长按左键「研究」解锁鸟类</p>
+            <p>• 按 <strong>[C] 蹲伏</strong> 放轻脚步接近，避免惊飞鸟群</p>
+            <p>• 切换 <strong>长焦相机 [3]</strong> 调节焦距、光圈与曝光，抓拍高分大片</p>
+            <p>• 按 <strong>[T]</strong> 切换清晨/正午/黄昏/夜晚，探索不同时段活跃鸟类</p>
+          </div>
+          <button id="btn-start" class="btn-primary">点击进入湿地保护区</button>
+        </div>
+      </div>
+
+      <!-- 成片评分弹窗 -->
+      <div id="photo-result-modal" class="modal-backdrop hidden">
+        <div class="result-card">
+          <div class="result-header">
+            <h2 id="result-bird-name">粉红琵鹭</h2>
+            <div id="result-stars" class="stars">★★★</div>
+          </div>
+          <div class="result-preview-wrap">
+            <img id="result-img" alt="Captured Bird" />
+          </div>
+          <div class="result-scores">
+            <div class="score-item"><span>构图占比</span><strong id="score-comp">0/35</strong></div>
+            <div class="score-item"><span>无遮挡度</span><strong id="score-vis">0/25</strong></div>
+            <div class="score-item"><span>对焦清晰</span><strong id="score-focus">0/25</strong></div>
+            <div class="score-item"><span>姿态瞬间</span><strong id="score-pose">0/15</strong></div>
+            <div class="score-total"><span>综合评分</span><strong id="score-total">0</strong></div>
+          </div>
+          <div class="result-actions">
+            <button id="btn-save-compendium" class="btn-primary">存入图鉴封面</button>
+            <button id="btn-download-photo" class="btn-secondary">导出 PNG</button>
+            <button id="btn-close-result" class="btn-ghost">继续拍摄</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 生态图鉴弹窗 -->
+      <div id="compendium-modal" class="modal-backdrop hidden">
+        <div class="compendium-card">
+          <div class="compendium-header">
+            <div>
+              <h2>Leonida 湿地鸟类图鉴</h2>
+              <p class="compendium-sub">按 Tab 键或点击关闭返回保护区</p>
+            </div>
+            <button id="btn-close-compendium" class="btn-ghost">关闭</button>
+          </div>
+          <div id="compendium-grid" class="compendium-grid"></div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
