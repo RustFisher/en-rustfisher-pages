@@ -21,8 +21,8 @@
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7286632197002340"
       crossorigin="anonymous"
     ></script>
-    <script type="module" crossorigin src="./assets/index-Ci9p_qZ2.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CROv1lpF.css">
+    <script type="module" crossorigin src="./assets/index-DqHhstJL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BVE1SzyT.css">
   </head>
   <body>
     <canvas id="game" aria-label="树枝小鸟游戏画布"></canvas>
@@ -40,7 +40,7 @@
       <div class="panel">
         <p class="kicker">BIRDS ON BRANCHES</p>
         <h1>树枝小鸟</h1>
-        <p class="desc">点击或划动赶走小鸟，<br />别让树枝被压断。</p>
+        <p class="desc">点击或划动赶走小鸟，撑满 180 秒；<br />终场剩余树枝越多，评价越高。</p>
         <button id="startBtn" class="btn" type="button">开始游戏</button>
       </div>
     </div>
@@ -48,10 +48,18 @@
     <div class="overlay hidden" id="gameOverOverlay">
       <div class="panel">
         <p class="kicker">GAME OVER</p>
-        <h2>树枝断了！</h2>
+        <h2 id="resultTitle">树枝断了！</h2>
+        <div class="rating" id="ratingBlock" data-grade="D">
+          <span class="rating-grade" id="ratingGrade">D</span>
+          <div class="rating-body">
+            <strong id="ratingTitle">树倒枝折</strong>
+            <p id="ratingCopy">四根树枝全部断裂，本局提前结束。</p>
+          </div>
+        </div>
         <div class="stats">
           <div><span>本局存活</span><strong id="statTime">0.0s</strong></div>
           <div><span>历史最佳</span><strong id="statBest">0.0s</strong></div>
+          <div><span>剩余树枝</span><strong id="statBranches">0/4</strong></div>
           <div><span>赶走小鸟</span><strong id="statBirds">0</strong></div>
         </div>
         <button id="restartBtn" class="btn" type="button">再来一局</button>
