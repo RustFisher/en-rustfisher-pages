@@ -6,11 +6,11 @@
     <title>FeatherLens — 2.5D Birdwatching &amp; Wildlife Photography</title>
     <meta
       name="description"
-      content="Explore 2.5D natural habitats in Three.js. Study 9 bird species—including V-formation geese and raptors—with binoculars, silent drone, and telephoto camera."
+      content="Explore 2.5D Lingnan mangrove mudflats and Leonida Bay in FeatherLens. Study 18 bird species—including Black-faced Spoonbill, Kingfisher, and raptors—with binoculars, drone, and 24-600mm camera."
     />
     <meta
       name="keywords"
-      content="FeatherLens, 羽镜, Web3D birdwatching, wildlife photography game, GTA 6 bird photography, Three.js 2.5D diorama, Osprey, Peregrine Falcon, Bald Eagle, RustFisher"
+      content="FeatherLens, 羽镜, Web3D birdwatching, wildlife photography game, Three.js 2.5D diorama, Black-faced Spoonbill, Common Kingfisher, Lingnan Mangroves, Osprey, Bald Eagle, RustFisher"
     />
     <meta name="author" content="RustFisher" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -27,7 +27,7 @@
     <meta property="og:title" content="FeatherLens — 2.5D Birdwatching &amp; Wildlife Photography" />
     <meta
       property="og:description"
-      content="A 2.5D layered diorama birdwatching and wildlife photography web experience inspired by GTA 6. Study 9 species including V-formation geese and raptors, fly a silent drone, and shoot scored telephoto photos."
+      content="A 2.5D layered diorama birdwatching and wildlife photography web experience. Switch between Lingnan Mangrove Coast and Leonida Bay to study 18 species, fly a drone, and shoot 24-600mm scored photos."
     />
     <meta property="og:url" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
     <meta property="og:image" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg" />
@@ -40,7 +40,7 @@
     <meta name="twitter:title" content="FeatherLens — 2.5D Birdwatching &amp; Wildlife Photography" />
     <meta
       name="twitter:description"
-      content="Explore a 2.5D South Florida mangrove wetland, study 9 bird species including raptors and V-formation geese, and shoot scored telephoto wildlife photos in your browser."
+      content="Explore 2.5D Lingnan Mangroves and Leonida Bay, study 18 bird species including Black-faced Spoonbill, Kingfisher, and raptors, and shoot 24-600mm wildlife photos in your browser."
     />
     <meta name="twitter:image" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg" />
 
@@ -72,7 +72,7 @@
               "name": "RustFisher",
               "url": "https://en.rustfisher.com/"
             },
-            "description": "An interactive Three.js 2.5D layered diorama birdwatching and telephoto wildlife photography web game inspired by GTA 6's bird photography mechanics, featuring 9 species (wetland waders, nocturnal owls, V-formation Canada Geese, and soaring raptors), binocular study, stealth crouching, silent drone mode, manual/auto focus, photo filters, spatial audio, and an IndexedDB compendium."
+            "description": "An interactive Three.js 2.5D layered diorama birdwatching and telephoto wildlife photography web game inspired by GTA 6's bird photography mechanics, featuring two switchable reserves (Lingnan Mangrove Coast and Leonida Bay), 18 species (including Black-faced Spoonbill, Common Kingfisher, V-formation geese, and soaring raptors), binocular study, stealth crouching, 30s silent drone flights, 24-600mm AF/MF telephoto lens with bokeh and filters, spatial audio, and an IndexedDB compendium."
           },
           {
             "@type": "FAQPage",
@@ -82,7 +82,7 @@
                 "name": "How do you play FeatherLens?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Use WASD (or touch joystick on mobile) to walk along the boardwalk, press C to crouch, press 2 for binoculars to study and unlock species, press 3 for the telephoto camera (with AF/MF focus, aperture, exposure, and film filters), and press 4 to fly the silent drone after unlocking 2 species."
+                  "text": "Choose between Lingnan Mangrove Coast and Leonida Bay (press B anytime to return to the reserve selector). Use WASD (or touch joystick) to walk, C to crouch, 2 for binoculars to study species, 3 for the 24-600mm telephoto camera (AF/MF, aperture, EV, filters), and 4 to launch a 30s silent drone flight with 3s auto return-to-home."
                 }
               },
               {
@@ -90,7 +90,7 @@
                 "name": "Which bird species can be photographed in this Web3D demo?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Nine wetland, coastal, and aerial species: Roseate Spoonbill (Platalea ajaja), Great Egret (Ardea alba), Brown Pelican (Pelecanus occidentalis), Laughing Gull (Leucophaeus atricilla), nocturnal Barred Owl (Strix varia), V-formation Canada Goose (Branta canadensis), Osprey (Pandion haliaetus), Peregrine Falcon (Falco peregrinus), and Bald Eagle (Haliaeetus leucocephalus)."
+                  "text": "18 species across two reserves: Lingnan Mangrove Coast (Black-faced Spoonbill, Common Kingfisher, Grey Heron, Little Egret, Red-whiskered Bulbul, Collared Scops Owl, Swan Goose, Black Kite, Crested Serpent Eagle) and Leonida Bay (Roseate Spoonbill, Great Egret, Brown Pelican, Laughing Gull, Barred Owl, Canada Goose, Osprey, Peregrine Falcon, Bald Eagle)."
                 }
               },
               {
@@ -114,7 +114,7 @@
       gtag('js', new Date());
       gtag('config', 'G-75DW9T0QB0');
     </script>
-    <script type="module" crossorigin src="./assets/index-DHwYYCP8.js"></script>
+    <script type="module" crossorigin src="./assets/index-DnQsxVPH.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-vendor-CowHOq7v.js">
     <link rel="stylesheet" crossorigin href="./assets/index-OaHbwJv_.css">
   </head>
@@ -126,11 +126,11 @@
       <section class="sr-only" aria-label="About FeatherLens">
         <h2>FeatherLens — Web3D Birdwatching &amp; Wildlife Photography</h2>
         <p>
-          An interactive Three.js 2.5D layered diorama birdwatching and wildlife photography web game inspired by GTA 6.
-          Discover and photograph 9 species: Roseate Spoonbill (粉红琵鹭), Great Egret (大白鹭), Brown Pelican (褐鹈鹕),
-          Laughing Gull (笑鸥), nocturnal Barred Owl (横斑林鸮), V-formation Canada Goose (加拿大雁),
-          Osprey (鱼鹰), Peregrine Falcon (游隼), and Bald Eagle (白头海雕).
-          Features binocular study, stealth crouching, silent drone flight, AF/MF telephoto lens with bokeh and filters,
+          An interactive Three.js 2.5D layered diorama birdwatching and wildlife photography web game with two switchable reserves:
+          Lingnan Mangrove Coast (Black-faced Spoonbill 黑脸琵鹭, Common Kingfisher 普通翠鸟, Grey Heron 苍鹭, Little Egret 小白鹭,
+          Red-whiskered Bulbul 红耳鹎, Collared Scops Owl 领角鸮, Swan Goose 鸿雁, Black Kite 黑鸢, Crested Serpent Eagle 蛇雕)
+          and Leonida Bay (Roseate Spoonbill, Great Egret, Brown Pelican, Laughing Gull, Barred Owl, Canada Goose, Osprey, Peregrine Falcon, Bald Eagle).
+          Features binocular study, stealth crouching, 30s silent drone flight with 3s auto RTH, 24-600mm AF/MF telephoto lens with bokeh and filters,
           4-criteria photo scoring, spatial audio, mobile touch controls, and IndexedDB compendium persistence.
         </p>
       </section>
