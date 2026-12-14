@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/sitemap.xml

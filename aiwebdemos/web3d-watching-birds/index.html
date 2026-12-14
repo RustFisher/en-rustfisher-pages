@@ -3,7 +3,97 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web3D 生态观鸟与摄影 — Leonida 湿地保护区</title>
+    <title>Web3D 生态观鸟与摄影 — Leonida 湿地保护区 | Birdwatching & Wildlife Photography</title>
+    <meta
+      name="description"
+      content="灵感源自 GTA 6 观鸟玩法的 Web3D 生态观鸟与长焦摄影体验。在 2.5D 伪 3D 卡片叠放的雷奥尼达湿地保护区中，使用望远镜研究解锁 5 种湿地鸟类，潜行接近并用长焦相机调参抓拍高分大片。"
+    />
+    <meta
+      name="keywords"
+      content="Web3D, 观鸟游戏, 生态摄影, GTA 6 拍鸟, Three.js, 2.5D Diorama, Birdwatching Game, Wildlife Photography Simulator, Leonida Wetlands"
+    />
+    <meta name="author" content="RustFisher" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
+    <link rel="alternate" hreflang="en" href="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
+    <link rel="alternate" hreflang="x-default" href="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Leonida Wetland Birding — Web3D Birdwatching & Photography" />
+    <meta
+      property="og:description"
+      content="A 2.5D layered diorama birdwatching and wildlife photography web experience inspired by GTA 6. Study species with binoculars, sneak closer, and capture scored telephoto shots."
+    />
+    <meta property="og:url" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/" />
+    <meta property="og:image" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Leonida Wetland Birding — Web3D Birdwatching & Photography" />
+    <meta
+      name="twitter:description"
+      content="Explore a 2.5D South Florida mangrove wetland, study 5 bird species with binoculars, and shoot scored telephoto wildlife photos in your browser."
+    />
+    <meta name="twitter:image" content="https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/assets/raw/horizon-panorama.jpg" />
+
+    <!-- GEO & Schema.org Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Leonida Wetland Birding — Web3D Birdwatching & Wildlife Photography",
+            "alternateName": "Leonida 湿地生态观鸟与摄影",
+            "url": "https://en.rustfisher.com/aiwebdemos/web3d-watching-birds/",
+            "applicationCategory": "GameApplication",
+            "genre": ["Simulation", "Wildlife Photography", "Birdwatching"],
+            "operatingSystem": "Any (Modern Web Browser with WebGL)",
+            "inLanguage": ["zh-CN", "en"],
+            "isAccessibleForFree": true,
+            "author": {
+              "@type": "Person",
+              "name": "RustFisher",
+              "url": "https://en.rustfisher.com/"
+            },
+            "description": "An interactive Three.js 2.5D layered diorama birdwatching and telephoto wildlife photography web game inspired by GTA 6's bird photography mechanics, featuring binocular study, stealth crouching, time-of-day lighting, bokeh depth-of-field, spatial bird calls, and an IndexedDB compendium."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you play Leonida Wetland Birding?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use WASD to walk along the wetland boardwalk, press C to crouch and reduce your disturbance radius, press 2 for binoculars (hold left-click to study and unlock species), and press 3 for the telephoto camera to adjust zoom, aperture, exposure, and take scored wildlife photos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which bird species can be photographed in this Web3D demo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Five South Florida wetland and coastal species: Roseate Spoonbill (Platalea ajaja), Great Egret (Ardea alba), Brown Pelican (Pelecanus occidentalis), Laughing Gull (Leucophaeus atricilla), and the nocturnal Barred Owl (Strix varia) active at dusk and night."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is each wildlife photo scored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Photos are evaluated out of 100 points across four criteria: framing and subject size (35 pts), line-of-sight clarity without foliage occlusion (25 pts), autofocus accuracy (25 pts), and bird pose/action moment (15 pts)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-75DW9T0QB0"></script>
     <script>
@@ -14,12 +104,22 @@
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7286632197002340"
       crossorigin="anonymous"></script>
-    <script type="module" crossorigin src="./assets/index-Cznk9M04.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B60ieSPL.css">
+    <script type="module" crossorigin src="./assets/index-DgQybV5-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dw9PHDQX.css">
   </head>
   <body>
     <div id="app">
       <canvas id="scene-canvas"></canvas>
+
+      <!-- 供搜索引擎与 AI 摘要索引的语义化说明 -->
+      <section class="sr-only" aria-label="About Leonida Wetland Birding">
+        <h2>Leonida 湿地生态观鸟与摄影 · Leonida Wetland Birding</h2>
+        <p>
+          基于 Three.js 构建的 2.5D 伪 3D 卡片叠放生态观鸟与摄影网页应用，灵感源自 GTA 6 观鸟玩法。
+          包含粉红琵鹭（Roseate Spoonbill）、大白鹭（Great Egret）、褐鹈鹕（Brown Pelican）、笑鸥（Laughing Gull）与夜行性横斑林鸮（Barred Owl）。
+          支持望远镜研究解锁、蹲伏潜行、长焦景深与曝光调节、构图遮挡自动评分以及 IndexedDB 生态图鉴存档。
+        </p>
+      </section>
 
       <!-- 望远镜双筒遮罩 (pointer-events: none) -->
       <div id="binoculars-overlay" class="overlay-mask hidden">
@@ -78,6 +178,7 @@
         </div>
         <div class="hud-pill-group">
           <span class="hud-pill" id="hud-compendium-count">图鉴: 0 / 5</span>
+          <button class="hud-pill hud-lang-btn" id="btn-lang" type="button">中 / EN</button>
         </div>
       </div>
 
@@ -103,13 +204,16 @@
       <!-- 入场遮罩 -->
       <div id="start-overlay" class="modal-backdrop">
         <div class="start-card">
-          <h1>Leonida 湿地生态观鸟</h1>
-          <p class="subtitle">2.5D 伪 3D 卡片叠放 · 生态摄影体验</p>
+          <div class="start-lang-row">
+            <button id="btn-start-lang" class="btn-ghost btn-sm" type="button">中 / EN</button>
+          </div>
+          <h1 id="start-title">Leonida 湿地生态观鸟</h1>
+          <p class="subtitle" id="start-subtitle">2.5D 伪 3D 卡片叠放 · 生态摄影体验</p>
           <div class="start-tips">
-            <p>• 用 <strong>望远镜 [2]</strong> 远距离搜寻并长按左键「研究」解锁鸟类</p>
-            <p>• 按 <strong>[C] 蹲伏</strong> 放轻脚步接近，避免惊飞鸟群</p>
-            <p>• 切换 <strong>长焦相机 [3]</strong> 调节焦距、光圈与曝光，抓拍高分大片</p>
-            <p>• 按 <strong>[T]</strong> 切换清晨/正午/黄昏/夜晚，探索不同时段活跃鸟类</p>
+            <p id="start-tip-1">• 用 <strong>望远镜 [2]</strong> 远距离搜寻并长按左键「研究」解锁鸟类</p>
+            <p id="start-tip-2">• 按 <strong>[C] 蹲伏</strong> 放轻脚步接近，避免惊飞鸟群</p>
+            <p id="start-tip-3">• 切换 <strong>长焦相机 [3]</strong> 调节焦距、光圈与曝光，抓拍高分大片</p>
+            <p id="start-tip-4">• 按 <strong>[T]</strong> 切换清晨/正午/黄昏/夜晚，探索不同时段活跃鸟类</p>
           </div>
           <button id="btn-start" class="btn-primary">点击进入湿地保护区</button>
           <div class="ad-slot">
