@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#061216" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2024'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e8b96a' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffd58a'/%3E%3C/svg%3E" />
+    <title>单品管理台 · 内穹 HOLLOW</title>
+    <script type="module" crossorigin src="./assets/studio-Cdh78x84.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vegetation-DToNTdWF.js">
+    <link rel="stylesheet" crossorigin href="./assets/studio-6rCG0rId.css">
+  </head>
+  <body>
+    <div class="st-app">
+      <header class="st-top">
+        <a class="st-brand" href="./">
+          <span class="st-seal" aria-hidden="true">穹</span>
+          <span class="st-brand-text">
+            <strong id="stBrandTitle">单品管理台</strong>
+            <small id="stBrandSub">内穹 · HOLLOW 单品观察与修改</small>
+          </span>
+        </a>
+        <div class="st-top-actions">
+          <span id="stStatus" class="st-status" aria-live="polite"></span>
+          <button id="stApplyAll" class="st-btn" type="button"></button>
+          <button id="stImport" class="st-btn" type="button"></button>
+          <button id="stExport" class="st-btn" type="button"></button>
+          <button id="stLang" class="st-btn" type="button"></button>
+          <a id="stBack" class="st-btn st-btn-primary" href="./"></a>
+          <input id="stFile" type="file" accept=".json,application/json" hidden />
+        </div>
+      </header>
+
+      <main class="st-grid">
+        <aside class="st-panel st-side">
+          <label class="st-search">
+            <span class="st-sr">搜索单品</span>
+            <input id="stSearch" type="search" autocomplete="off" spellcheck="false" />
+          </label>
+          <div id="stCats" class="st-cats" role="group"></div>
+          <div id="stList" class="st-list" role="listbox" tabindex="0"></div>
+        </aside>
+
+        <section class="st-stage" id="stStage" aria-label="Isolated item stage">
+          <canvas id="stCanvas" aria-label="单品隔离展台"></canvas>
+          <div class="st-stage-hud" id="stStageHud" aria-live="polite"></div>
+          <div class="st-toolbar" id="stToolbar" role="toolbar">
+            <button id="stRotate" class="st-tool" type="button"></button>
+            <button id="stWire" class="st-tool" type="button"></button>
+            <button id="stResetCam" class="st-tool" type="button"></button>
+            <button id="stShot" class="st-tool" type="button"></button>
+          </div>
+          <div class="st-stage-hint" id="stStageHint"></div>
+        </section>
+
+        <aside class="st-panel st-inspector" id="stInspector" aria-label="Item inspector"></aside>
+      </main>
+
+      <div id="stToast" class="st-toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
