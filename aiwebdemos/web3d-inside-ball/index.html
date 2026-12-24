@@ -206,19 +206,20 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-DRMsVdvx.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CUu0MO13.css">
+    <script type="module" crossorigin src="./assets/index-BpgdU6Op.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBUDsXwY.css">
   </head>
   <body class="mode-inside intro-open">
-    <a class="skip-link" href="#about">跳到作品介绍 · Skip to about this world</a>
+    <a class="skip-link" href="#about" data-i18n="a11y.skipToAbout">跳到作品介绍 · Skip to about this world</a>
     <main id="app">
       <canvas
         id="scene"
         role="img"
         aria-label="内穹三维场景：站在半径 120 米的空心球壳内壁上，对面是倒悬的山坡、灯谷聚落与球心天心"
+        data-i18n-aria-label="a11y.canvasLabel"
         aria-describedby="sceneDesc"
       ></canvas>
-      <p id="sceneDesc" class="sr-only">
+      <p id="sceneDesc" class="sr-only" data-i18n="a11y.sceneDesc">
         交互式 WebGL 2 场景。球内第一人称：WASD 行走，鼠标环视，E 交互，V 切换球内与球外。完整图文介绍与常见问题见「关于」。
       </p>
       <div class="vignette" aria-hidden="true"></div>
@@ -228,25 +229,28 @@
         <a class="brand" href="./">
           <span class="brand-seal" aria-hidden="true">穹</span>
           <span class="brand-text">
-            <span class="brand-title">内穹</span>
-            <span class="brand-sub">HOLLOW <i></i> 球内世界</span>
+            <span class="brand-title" data-i18n="brand.title">内穹</span>
+            <span class="brand-sub" data-i18n-html="brand.sub">HOLLOW <i></i> 球内世界</span>
           </span>
         </a>
 
-        <nav class="top-actions" aria-label="场景控制">
-          <div class="seg" id="modeSeg" role="group" aria-label="视角模式">
-            <button type="button" data-mode="inside" class="on">球内漫游</button>
-            <button type="button" data-mode="outside">球外观察</button>
+        <nav class="top-actions" aria-label="场景控制" data-i18n-aria-label="nav.controls">
+          <div class="seg" id="modeSeg" role="group" aria-label="视角模式" data-i18n-aria-label="nav.modeGroup">
+            <button type="button" data-mode="inside" class="on" title="球内第一人称漫游 (V)" data-i18n="mode.inside" data-i18n-title="mode.insideTitle">球内漫游</button>
+            <button type="button" data-mode="outside" title="球外俯瞰与环绕 (V)" data-i18n="mode.outside" data-i18n-title="mode.outsideTitle">球外观察</button>
           </div>
-          <button type="button" class="chip" id="moodBtn" title="切换晨光 / 暮色 (T)">
+          <button type="button" class="chip" id="moodBtn" title="切换晨光 / 暮色 (T)" data-i18n-title="mood.btnTitle">
             <span class="chip-dot" aria-hidden="true"></span>
             <span id="moodLabel">晨光</span>
           </button>
-          <button type="button" class="chip" id="qualityBtn" title="切换画质">画质 · 高</button>
-          <button type="button" class="chip" id="soundBtn" title="开启 / 关闭声音">
+          <button type="button" class="chip" id="qualityBtn" title="切换画质" data-i18n-title="quality.btnTitle">画质 · 高</button>
+          <button type="button" class="chip" id="soundBtn" title="开启 / 关闭声音" data-i18n-title="sound.btnTitle">
             <span id="soundLabel">声音 · 开</span>
           </button>
-          <a class="chip about-link" id="aboutLink" href="#about" aria-haspopup="dialog" title="图文介绍与常见问题 (I)">关于</a>
+          <a class="chip about-link" id="aboutLink" href="#about" aria-haspopup="dialog" title="图文介绍与常见问题 (I)" data-i18n="nav.about" data-i18n-title="nav.aboutTitle">关于</a>
+          <button type="button" class="chip lang-btn" id="langBtn" data-lang-toggle title="切换到英文" aria-label="切换到英文">
+            <span id="langLabel">EN</span>
+          </button>
         </nav>
       </header>
 
@@ -267,7 +271,7 @@
 
       <aside class="hud-map inside-only" id="hudMap" aria-hidden="true">
         <div class="map-frame"><canvas id="minimap" width="320" height="320"></canvas></div>
-        <div class="map-caption"><span>内壁罗盘</span><span id="mapHeading">N 000°</span></div>
+        <div class="map-caption"><span data-i18n="hud.compass">内壁罗盘</span><span id="mapHeading">N 000°</span></div>
       </aside>
 
       <div class="crosshair inside-only" id="crosshair" aria-hidden="true"><span></span></div>
@@ -284,27 +288,30 @@
         <p id="dlgText"></p>
         <div class="dialogue-foot">
           <span class="dialogue-count" id="dlgCount"></span>
-          <span class="dialogue-next" id="dlgNext"><kbd>E</kbd> 继续</span>
+          <span class="dialogue-next" id="dlgNext"><kbd>E</kbd> <span data-i18n="dialogue.next">继续</span></span>
         </div>
       </section>
 
-      <div class="lock-hint" id="lockHint"><span class="mouse-ico" aria-hidden="true"></span>点击画面锁定鼠标环视 <kbd>Esc</kbd> 释放</div>
+      <div class="lock-hint" id="lockHint">
+        <span class="mouse-ico" aria-hidden="true"></span><span data-i18n="lock.before">点击画面锁定鼠标环视</span> <kbd>Esc</kbd> <span data-i18n="lock.after">释放</span>
+      </div>
 
       <div class="controls inside-only" id="controlsInside">
-        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span>
-        <span><kbd>Shift</kbd> 疾行</span>
-        <span><kbd>Space</kbd> 跃起</span>
-        <span><kbd>E</kbd> 交互</span>
-        <span><kbd>V</kbd> 换视角</span>
-        <span><kbd>T</kbd> 晨昏</span>
-        <span><kbd>R</kbd> 归位</span>
-        <span><kbd>I</kbd> 关于</span>
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span data-i18n="controls.walk">行走</span></span>
+        <span><kbd>Shift</kbd> <span data-i18n="controls.sprint">疾行</span></span>
+        <span><kbd>Space</kbd> <span data-i18n="controls.jump">跃起</span></span>
+        <span><kbd>E</kbd> <span data-i18n="controls.interact">交互</span></span>
+        <span><kbd>V</kbd> <span data-i18n="controls.view">换视角</span></span>
+        <span><kbd>T</kbd> <span data-i18n="controls.mood">晨昏</span></span>
+        <span><kbd>R</kbd> <span data-i18n="controls.respawn">归位</span></span>
+        <span><kbd>I</kbd> <span data-i18n="controls.about">关于</span></span>
+        <span><kbd>L</kbd> <span data-i18n="controls.lang">语言</span></span>
       </div>
       <div class="controls outside-only" id="controlsOutside">
-        <span>拖拽 旋转球体</span>
-        <span>滚轮 缩放</span>
-        <span><kbd>V</kbd> 回到球内</span>
-        <span><kbd>T</kbd> 切换晨昏</span>
+        <span data-i18n="controls.outDrag">拖拽 旋转球体</span>
+        <span data-i18n="controls.outZoom">滚轮 缩放</span>
+        <span><kbd>V</kbd> <span data-i18n="controls.outBack">回到球内</span></span>
+        <span><kbd>T</kbd> <span data-i18n="controls.outMood">切换晨昏</span></span>
       </div>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -312,27 +319,29 @@
       <section class="intro" id="intro" aria-label="开始">
         <div class="intro-inner">
           <div class="intro-kicker"><span class="rule"></span>A WORLD INSIDE A SPHERE<span class="rule"></span></div>
-          <h1 class="intro-title"><span class="sr-only">内穹 · HOLLOW — 球内世界：</span>所有方向，<em>都是上坡。</em></h1>
-          <p class="intro-copy">
+          <h1 class="intro-title">
+            <span class="sr-only" data-i18n="intro.titleSr">内穹 · HOLLOW — 球内世界：</span><span data-i18n="intro.titleA">所有方向，</span><em data-i18n="intro.titleB">都是上坡。</em>
+          </h1>
+          <p class="intro-copy" data-i18n="intro.copy">
             你站在一只半径一百二十米的空心球壳内壁上。道路、房屋与草木都朝着球心生长；抬头，对面的山坡正倒悬在你的天空里。
           </p>
           <div class="intro-actions">
             <button type="button" class="btn-primary" id="enterBtn">
-              <span>走进内穹</span>
-              <small>点击画面 · 锁定鼠标开始漫游</small>
+              <span data-i18n="intro.enter">走进内穹</span>
+              <small data-i18n="intro.enterHint">点击画面 · 锁定鼠标开始漫游</small>
             </button>
-            <button type="button" class="btn-ghost" id="peekBtn">先从球外看一眼</button>
+            <button type="button" class="btn-ghost" id="peekBtn" data-i18n="intro.peek">先从球外看一眼</button>
           </div>
-          <p class="intro-foot">WASD 行走 · Shift 疾行 · Space 跃起 · E 交互 · V 切换视角</p>
-          <a class="intro-about" id="aboutLinkIntro" href="#about">阅读图文导览：这个世界如何运转 · About this world</a>
+          <p class="intro-foot" data-i18n="intro.foot">WASD 行走 · Shift 疾行 · Space 跃起 · E 交互 · V 切换视角 · L 切换语言</p>
+          <a class="intro-about" id="aboutLinkIntro" href="#about" data-i18n="intro.about">阅读图文导览：这个世界如何运转 · About this world</a>
         </div>
       </section>
 
       <div class="touch-ui inside-only" id="touchUI" aria-hidden="true">
         <div class="joy" id="joy"><div class="joy-knob" id="joyKnob"></div></div>
         <div class="touch-buttons">
-          <button type="button" class="touch-btn" id="touchInteract">E<small>交互</small></button>
-          <button type="button" class="touch-btn" id="touchJump">跃<small>跳起</small></button>
+          <button type="button" class="touch-btn" id="touchInteract">E<small data-i18n="touch.interact">交互</small></button>
+          <button type="button" class="touch-btn" id="touchJump"><span data-i18n="touch.jump">跃</span><small data-i18n="touch.jumpSub">跳起</small></button>
         </div>
       </div>
 
@@ -341,7 +350,7 @@
       <div class="loading" id="loading">
         <div class="loading-inner">
           <div class="loading-seal" aria-hidden="true">穹</div>
-          <div class="loading-text" id="loadingText">正在向球心收拢光线…</div>
+          <div class="loading-text" id="loadingText" data-i18n="loading.text">正在向球心收拢光线…</div>
           <div class="loading-bar"><i></i></div>
         </div>
       </div>
@@ -357,24 +366,25 @@
     >
       <div class="about-card">
         <header class="about-head">
-          <div class="about-kicker"><span class="rule"></span>ABOUT THIS WORLD · 关于本作</div>
-          <h2 id="aboutTitle">内穹 · HOLLOW — 球内世界</h2>
-          <p class="about-lede">
+          <div class="about-kicker"><span class="rule"></span><span data-i18n="about.kicker">ABOUT THIS WORLD · 关于本作</span></div>
+          <h2 id="aboutTitle" data-i18n="about.title">内穹 · HOLLOW — 球内世界</h2>
+          <p class="about-lede" data-i18n="about.lede">
             一座全部建在巨大球壳内壁上的可交互 Web3D 世界。重力指向球心，所以无论往哪个方向走，脚下都在向上弯。下面从世界观、玩法、操作到技术实现，完整介绍这只「倒置的碗」。
           </p>
           <div class="about-meta">
-            <span>作者 · Rust Fisher</span><span>发布 · 2026-12-24</span><span>Three.js 0.188 · WebGL 2</span><span>约 4 分钟阅读</span>
+            <span data-i18n="about.metaAuthor">作者 · Rust Fisher</span><span data-i18n="about.metaDate">发布 · 2026-12-24</span><span>Three.js 0.188 · WebGL 2</span><span data-i18n="about.metaRead">约 4 分钟阅读</span>
           </div>
-          <a class="about-close" id="aboutClose" href="#" aria-label="关闭介绍并返回场景"><span aria-hidden="true">×</span> 返回场景</a>
+          <a class="about-close" id="aboutClose" href="#" aria-label="关闭介绍并返回场景" data-i18n-aria-label="about.closeAria"><span aria-hidden="true">×</span> <span data-i18n="about.close">返回场景</span></a>
         </header>
 
-        <nav class="about-toc" aria-label="文章目录">
-          <a href="#about-zh">中文导览</a>
-          <a href="#about-why">为什么全是上坡</a>
-          <a href="#about-do">可以做什么</a>
-          <a href="#about-tech">技术说明</a>
-          <a href="#about-faq">常见问题</a>
-          <a href="#about-en" lang="en">English</a>
+        <nav class="about-toc" aria-label="文章目录" data-i18n-aria-label="about.tocAria">
+          <a href="#about-zh" data-i18n="about.tocZh">中文导览</a>
+          <a href="#about-why" data-i18n="about.tocWhy">为什么全是上坡</a>
+          <a href="#about-do" data-i18n="about.tocDo">可以做什么</a>
+          <a href="#about-tech" data-i18n="about.tocTech">技术说明</a>
+          <a href="#about-faq" data-i18n="about.tocFaq">常见问题</a>
+          <a href="#about-en" lang="en" data-i18n="about.tocEn">English</a>
+          <button type="button" class="about-lang" id="aboutLangBtn" data-lang-toggle title="切换界面语言 (L)" aria-label="切换到英文"><span data-lang-label>EN / 中文</span></button>
         </nav>
 
         <section class="about-section" id="about-zh" lang="zh-CN">
@@ -393,6 +403,7 @@
               loading="lazy"
               decoding="async"
               alt="内穹 · HOLLOW 球外俯瞰：被掀开 55° 的球壳、铜环浑天仪与开口内的灯谷聚落和天心"
+              data-i18n-alt="about.imgOutsideAlt"
             />
             <figcaption>球外视角：掀开 55° 球冠的「星灯」，开口里是内壁上的灯谷聚落、道路与 31 栋房屋。</figcaption>
           </figure>
@@ -415,6 +426,7 @@
               loading="lazy"
               decoding="async"
               alt="在初光广场抬头仰望内穹：球心天心、云带、对面倒悬的山坡与一名居民"
+              data-i18n-alt="about.imgSunAlt"
             />
             <figcaption>抬头看：云带之下是球心天心，对面山坡上的树木与居民正倒悬在你的天空里。</figcaption>
           </figure>
@@ -434,6 +446,7 @@
               loading="lazy"
               decoding="async"
               alt="内穹暮色中的十字集市：暖色窗灯、条纹摊棚、居民与远处亮起的观测所"
+              data-i18n-alt="about.imgMarketAlt"
             />
             <figcaption>暮色中的十字集市：窗火、檐灯与观测所晶石沿球壁次第亮起。</figcaption>
           </figure>
@@ -450,6 +463,7 @@
               loading="lazy"
               decoding="async"
               alt="暮色中的天心观测所：阶梯圆塔、发光玫瑰窗与塔尖悬浮的青色晶石"
+              data-i18n-alt="about.imgObsAlt"
             />
             <figcaption>上坡 98 米的天心观测所：在塔前按 E 可调谐晨昏，集齐星屑后晶石会更亮。</figcaption>
           </figure>
@@ -504,16 +518,16 @@
         </section>
 
         <footer class="about-foot">
-          <a class="about-back" href="#" data-about-close>← 返回内穹场景</a>
-          <span>继续探索：</span>
-          <a href="/ai/ai-demos-summary/">全部 AI Web Demos</a>
-          <a href="/about/">关于作者 Rust Fisher</a>
-          <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">Three.js 官网</a>
-          <span class="about-updated">最后更新 · 2026-12-24</span>
+          <a class="about-back" href="#" data-about-close data-i18n="about.footerBack">← 返回内穹场景</a>
+          <span data-i18n="about.footerExplore">继续探索：</span>
+          <a href="/ai/ai-demos-summary/" data-i18n="about.footerDemos">全部 AI Web Demos</a>
+          <a href="/about/" data-i18n="about.footerAuthor">关于作者 Rust Fisher</a>
+          <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer" data-i18n="about.footerThree">Three.js 官网</a>
+          <span class="about-updated" data-i18n="about.footerUpdated">最后更新 · 2026-12-24</span>
         </footer>
 
         <section class="about-ads" id="about-ads" aria-label="Advertisement">
-          <p class="about-ads-note">Advertisement · 广告</p>
+          <p class="about-ads-note" data-i18n="about.adsNote">Advertisement · 广告</p>
           <!-- webdemo-2026-12-10 -->
           <ins
             class="adsbygoogle"
@@ -527,8 +541,8 @@
       </div>
     </article>
     <noscript>
-      <style>#app{display:none!important}body{background:#061216!important;overflow:auto!important}.about-panel{background:#061216!important;display:block!important;position:static!important;overflow:visible!important}.about-close,.about-toc,.skip-link{display:none!important}</style>
-      <p class="noscript-note">内穹需要启用 JavaScript 与 WebGL 2 才能进行交互；下面是完整的图文介绍与常见问题。</p>
+      <style>#app{display:none!important}body{background:#061216!important;overflow:auto!important}.about-panel{background:#061216!important;display:block!important;position:static!important;overflow:visible!important}.about-close,.about-toc,.about-ads,.skip-link{display:none!important}</style>
+      <p class="noscript-note">内穹需要启用 JavaScript 与 WebGL 2 才能进行交互；下面是完整的图文介绍与常见问题。<br />Hollow World needs JavaScript and WebGL 2 for the interactive scene; the full illustrated guide (Chinese and English) is below.</p>
     </noscript>
   </body>
 </html>
