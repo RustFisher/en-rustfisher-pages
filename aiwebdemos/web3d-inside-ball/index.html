@@ -206,9 +206,9 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/main-CiEvq1fs.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vegetation-BG8jHQQL.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CBUDsXwY.css">
+    <script type="module" crossorigin src="./assets/main-DwrX90k-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vegetation-D_fS6RYz.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-DJVPUJaL.css">
   </head>
   <body class="mode-inside intro-open">
     <a class="skip-link" href="#about" data-i18n="a11y.skipToAbout">跳到作品介绍 · Skip to about this world</a>
@@ -228,7 +228,7 @@
 
       <header class="topbar">
         <a class="brand" href="./">
-          <span class="brand-seal" aria-hidden="true">穹</span>
+          <span class="brand-seal" aria-hidden="true" data-i18n="brand.seal">上</span>
           <span class="brand-text">
             <span class="brand-title" data-i18n="brand.title">内穹</span>
             <span class="brand-sub" data-i18n-html="brand.sub">HOLLOW <i></i> 球内世界</span>
@@ -252,6 +252,23 @@
           <button type="button" class="chip lang-btn" id="langBtn" data-lang-toggle title="切换到英文" aria-label="切换到英文">
             <span id="langLabel">EN</span>
           </button>
+          <a
+            class="chip studio-entry"
+            id="studioLink"
+            href="./studio.html"
+            target="_blank"
+            rel="noopener"
+            title="打开单品管理台（新页面）"
+            data-i18n-title="nav.studioTitle"
+          >
+            <svg class="studio-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="6" height="6" rx="1.4" fill="currentColor" />
+              <rect x="9" y="1" width="6" height="6" rx="1.4" fill="currentColor" opacity="0.55" />
+              <rect x="1" y="9" width="6" height="6" rx="1.4" fill="currentColor" opacity="0.55" />
+              <rect x="9" y="9" width="6" height="6" rx="1.4" fill="currentColor" />
+            </svg>
+            <span data-i18n="nav.studio">单品管理台</span><span class="sr-only" data-i18n="nav.studioNewTab">（新页面）</span>
+          </a>
         </nav>
       </header>
 
@@ -321,14 +338,14 @@
         <div class="intro-inner">
           <div class="intro-kicker"><span class="rule"></span>A WORLD INSIDE A SPHERE<span class="rule"></span></div>
           <h1 class="intro-title">
-            <span class="sr-only" data-i18n="intro.titleSr">内穹 · HOLLOW — 球内世界：</span><span data-i18n="intro.titleA">所有方向，</span><em data-i18n="intro.titleB">都是上坡。</em>
+            <span class="sr-only" data-i18n="intro.titleSr">内上 · HOLLOW — 球内世界：</span><span data-i18n="intro.titleA">所有方向，</span><em data-i18n="intro.titleB">都是上坡。</em>
           </h1>
           <p class="intro-copy" data-i18n="intro.copy">
             你站在一只半径一百二十米的空心球壳内壁上。道路、房屋与草木都朝着球心生长；抬头，对面的山坡正倒悬在你的天空里。
           </p>
           <div class="intro-actions">
             <button type="button" class="btn-primary" id="enterBtn">
-              <span data-i18n="intro.enter">走进内穹</span>
+              <span data-i18n="intro.enter">走进内上</span>
               <small data-i18n="intro.enterHint">点击画面 · 锁定鼠标开始漫游</small>
             </button>
             <button type="button" class="btn-ghost" id="peekBtn" data-i18n="intro.peek">先从球外看一眼</button>
@@ -350,7 +367,7 @@
 
       <div class="loading" id="loading">
         <div class="loading-inner">
-          <div class="loading-seal" aria-hidden="true">穹</div>
+          <div class="loading-seal" aria-hidden="true" data-i18n="brand.seal">上</div>
           <div class="loading-text" id="loadingText" data-i18n="loading.text">正在向球心收拢光线…</div>
           <div class="loading-bar"><i></i></div>
         </div>
