@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-75DW9T0QB0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-75DW9T0QB0');
+    </script>
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7286632197002340"
+      crossorigin="anonymous"
+    ></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07161a" />
+    <title>内穹 · HOLLOW — 球内世界 | Three.js Hollow Sphere World</title>
+    <meta
+      name="description"
+      content="内穹 · HOLLOW 是一个全部建在巨大球壳内壁上的 Web3D 世界：重力指向球心，无论往哪走都是上坡；可球内漫游、球外俯瞰、收集星屑并切换晨昏。An interactive inside-out sphere world built with Three.js."
+    />
+    <meta name="author" content="Rust Fisher" />
+    <meta
+      name="keywords"
+      content="内穹, HOLLOW, 球内世界, 空心球世界, 球壳内壁, Hollow World, inside-out sphere, Three.js, WebGL, Web3D, 3D interactive scene, 3D 交互场景"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/" />
+
+    <!-- Open Graph / social cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RustFisher Notes" />
+    <meta property="og:title" content="内穹 · HOLLOW — 球内世界 | Three.js Hollow Sphere World" />
+    <meta
+      property="og:description"
+      content="所有道路、房屋与居民都长在巨大球壳内壁上的 Web3D 世界：重力指向球心，无论往哪走都是上坡；可球内漫游、球外俯瞰、收集星屑并切换晨昏。"
+    />
+    <meta property="og:url" content="https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/" />
+    <meta property="og:image" content="https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/og/inside-ball-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="内穹 · HOLLOW 球外俯瞰：被掀开 55° 的球壳露出内壁上的灯谷聚落与球心天心" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="内穹 · HOLLOW — 球内世界 | Three.js Hollow Sphere World" />
+    <meta
+      name="twitter:description"
+      content="一个建在球壳内壁上的 Three.js Web3D 世界：所有方向，都是上坡。可球内漫游、球外俯瞰，还能与居民交谈并调谐晨昏。"
+    />
+    <meta name="twitter:image" content="https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/og/inside-ball-og.jpg" />
+    <meta name="twitter:image:alt" content="内穹 · HOLLOW 球外俯瞰：球壳内壁上的灯谷聚落与天心" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2024'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e8b96a' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffd58a'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://en.rustfisher.com/#website",
+            "url": "https://en.rustfisher.com/",
+            "name": "RustFisher Notes",
+            "description": "A personal space sharing insights on software development, AI workflows, and mindful personal growth.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://en.rustfisher.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://en.rustfisher.com/#person",
+            "name": "Rust Fisher",
+            "url": "https://en.rustfisher.com/about/",
+            "jobTitle": "Software Engineer & Creator"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#webpage",
+            "url": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/",
+            "name": "内穹 · HOLLOW — 球内世界 | Three.js Hollow Sphere World",
+            "description": "内穹 · HOLLOW 是一个全部建在巨大球壳内壁上的 Web3D 世界：重力指向球心，无论往哪走都是上坡；可球内漫游、球外俯瞰、收集星屑并切换晨昏。",
+            "inLanguage": ["zh-CN", "en"],
+            "isPartOf": { "@id": "https://en.rustfisher.com/#website" },
+            "about": { "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#webapp" },
+            "primaryImageOfPage": { "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#primaryimage" },
+            "breadcrumb": { "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#breadcrumb" },
+            "datePublished": "2026-12-24",
+            "dateModified": "2026-12-24"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#primaryimage",
+            "url": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/og/inside-ball-og.jpg",
+            "contentUrl": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/og/inside-ball-og.jpg",
+            "width": 1200,
+            "height": 630,
+            "caption": "内穹 · HOLLOW 球外俯瞰：被掀开 55° 的球壳露出内壁上的灯谷聚落与天心"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "RustFisher Notes", "item": "https://en.rustfisher.com/" },
+              { "@type": "ListItem", "position": 2, "name": "AI Web Demos · Three.js Mini-Games & 3D Scenes", "item": "https://en.rustfisher.com/ai/ai-demos-summary/" },
+              { "@type": "ListItem", "position": 3, "name": "内穹 · HOLLOW — 球内世界", "item": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/" }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#webapp",
+            "name": "内穹 · HOLLOW — 球内世界",
+            "alternateName": ["Hollow World", "内穹", "Inside-Out Sphere World"],
+            "url": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/",
+            "description": "An interactive Three.js/WebGL2 world built on the inner surface of a 120-metre hollow sphere: gravity points to the centre, every direction is uphill, and players can explore inside, step outside to orbit a cutaway orrery, talk to 11 residents, collect 5 star shards and tune the Heart-Sun between morning and dusk.",
+            "applicationCategory": "GameApplication",
+            "applicationSubCategory": "Interactive 3D WebGL World",
+            "operatingSystem": "Any (modern desktop or mobile web browser with WebGL 2)",
+            "browserRequirements": "Requires JavaScript and WebGL 2 (Chrome, Edge, Firefox, Safari)",
+            "softwareVersion": "1.0.0",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "inLanguage": ["zh-CN", "en"],
+            "genre": ["Exploration", "Interactive Art", "WebGL Demo"],
+            "keywords": "内穹, HOLLOW, 球内世界, Hollow World, inside-out sphere, Three.js, WebGL2, Web3D, interactive 3D world",
+            "author": { "@id": "https://en.rustfisher.com/#person" },
+            "publisher": { "@id": "https://en.rustfisher.com/#person" },
+            "isPartOf": { "@id": "https://en.rustfisher.com/#website" },
+            "mainEntityOfPage": { "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#webpage" },
+            "datePublished": "2026-12-24",
+            "dateModified": "2026-12-24",
+            "featureList": [
+              "First-person geodesic walking on the inner surface of a 120 m hollow sphere with gravity toward the centre",
+              "Cutaway exterior orrery view with orbit controls and a synchronised 55-degree terrain cutaway",
+              "11 named NPC residents, 5 collectible star shards and observatory mood tuning",
+              "Morning and lantern-dusk lighting moods blended across fog, lights, windows, clouds and bloom",
+              "Keyboard, mouse and touch controls with a circular minimap and bilingual guide",
+              "Fully procedural Three.js world: no external models, textures, fonts or audio files"
+            ],
+            "about": [
+              { "@type": "Thing", "name": "Hollow sphere world", "description": "A world whose entire landscape lives on the inner surface of a hollow sphere." },
+              { "@type": "Thing", "name": "Curvature-induced uphill terrain", "description": "On a 120 m inner shell, walking 20 m along the surface lifts the ground about 1.67 m relative to the starting tangent plane." },
+              { "@type": "Thing", "name": "Three.js WebGL2 interactive scene" }
+            ],
+            "screenshot": [
+              { "@type": "ImageObject", "url": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/og/inside-ball-og.jpg", "width": 1200, "height": 630 },
+              { "@type": "ImageObject", "url": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/images/seo/outside-day.jpg", "width": 1200, "height": 750 },
+              { "@type": "ImageObject", "url": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/images/seo/inside-market-dusk.jpg", "width": 1200, "height": 750 },
+              { "@type": "ImageObject", "url": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/images/seo/inside-heart-sun-day.jpg", "width": 1200, "height": 750 },
+              { "@type": "ImageObject", "url": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/images/seo/observatory-dusk.jpg", "width": 1200, "height": 750 }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#faq",
+        "inLanguage": ["zh-CN", "en"],
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "内穹 · HOLLOW 是什么？",
+            "acceptedAnswer": { "@type": "Answer", "text": "它是一个全部建在巨大球壳内壁上的 Web3D 世界：道路、房屋、植被与居民都位于球壳内侧，球心悬着发光的天心。作品由 Rust Fisher 使用 Three.js 与 TypeScript 制作，在浏览器中直接运行，无需安装。" }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么说“所有方向，都是上坡”？",
+            "acceptedAnswer": { "@type": "Answer", "text": "因为你站在半径 120 米的球壳内壁，重力指向球心。沿球面走 20 米，相对出发时的切平面已经抬升约 1.67 米；无论朝哪个方向，地面都在向上弯。平视约 20 米就会看到地形升到视线以上，抬头则能看到对面倒悬的山坡与天心。" }
+          },
+          {
+            "@type": "Question",
+            "name": "内穹可以怎么玩？需要安装吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "无需安装，免费，直接在支持 WebGL 2 的桌面或手机浏览器打开。按 V 在球内第一人称与球外俯瞰之间切换，按 E 与 11 位居民交谈或在观测塔前调谐天心，收集散落的 5 枚星屑，按 T 切换晨光与暮色。" }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Hollow World (内穹 · HOLLOW)?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Hollow World is an interactive Web3D scene whose entire landscape is built on the inner surface of a giant hollow sphere. A glowing Heart-Sun hangs at the centre, gravity points inward, and 11 named residents live in a lantern-lit settlement on the shell. It is built with Three.js and TypeScript and runs directly in the browser." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does every direction feel uphill in Hollow World?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You stand on the inside of a 120 m radius shell. After walking 20 m along the surface, the ground is already about 1.67 m above your starting tangent plane, and the terrain curves upward in every direction. Looking straight ahead meets the rising ground in roughly 20 m; looking up reveals the opposite hills, cloud banks and the Heart-Sun." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Hollow World free, and does it work on mobile?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The demo is free, needs no install or plugin, and runs in modern desktop and mobile browsers with WebGL 2. Touch screens get a virtual joystick, drag-to-look on the right half of the screen, and Jump / Interact buttons; an Exterior Orrery view lets you orbit the cutaway globe." }
+          },
+          {
+            "@type": "Question",
+            "name": "How was Hollow World built?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is a single-page WebGL 2 application built with Three.js 0.188, TypeScript and Vite. Everything is procedural: the icosphere terrain, merged town geometry, instanced vegetation, GLSL shaders for the Heart-Sun and cutaway shell, Canvas textures and WebAudio sound effects. First-person movement uses geodesic stepping on the sphere with a parallel-transported heading." }
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-DRMsVdvx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CUu0MO13.css">
+  </head>
+  <body class="mode-inside intro-open">
+    <a class="skip-link" href="#about">跳到作品介绍 · Skip to about this world</a>
+    <main id="app">
+      <canvas
+        id="scene"
+        role="img"
+        aria-label="内穹三维场景：站在半径 120 米的空心球壳内壁上，对面是倒悬的山坡、灯谷聚落与球心天心"
+        aria-describedby="sceneDesc"
+      ></canvas>
+      <p id="sceneDesc" class="sr-only">
+        交互式 WebGL 2 场景。球内第一人称：WASD 行走，鼠标环视，E 交互，V 切换球内与球外。完整图文介绍与常见问题见「关于」。
+      </p>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="./">
+          <span class="brand-seal" aria-hidden="true">穹</span>
+          <span class="brand-text">
+            <span class="brand-title">内穹</span>
+            <span class="brand-sub">HOLLOW <i></i> 球内世界</span>
+          </span>
+        </a>
+
+        <nav class="top-actions" aria-label="场景控制">
+          <div class="seg" id="modeSeg" role="group" aria-label="视角模式">
+            <button type="button" data-mode="inside" class="on">球内漫游</button>
+            <button type="button" data-mode="outside">球外观察</button>
+          </div>
+          <button type="button" class="chip" id="moodBtn" title="切换晨光 / 暮色 (T)">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span id="moodLabel">晨光</span>
+          </button>
+          <button type="button" class="chip" id="qualityBtn" title="切换画质">画质 · 高</button>
+          <button type="button" class="chip" id="soundBtn" title="开启 / 关闭声音">
+            <span id="soundLabel">声音 · 开</span>
+          </button>
+          <a class="chip about-link" id="aboutLink" href="#about" aria-haspopup="dialog" title="图文介绍与常见问题 (I)">关于</a>
+        </nav>
+      </header>
+
+      <aside class="panel hud-left" id="hudLeft" aria-live="polite">
+        <div class="eyebrow"><span class="rule"></span><span id="regionEn">FIRSTLIGHT SQUARE</span></div>
+        <h2 id="regionName">初光广场</h2>
+        <p class="region-desc" id="regionDesc">
+          站在这只空心之碗的底部。无论望向哪一边，对面的屋顶都倒悬着朝你生长。
+        </p>
+        <div class="telemetry">
+          <div><span id="telL1">曲率上坡</span><b id="telV1">+1.7 m / 20 m</b></div>
+          <div><span id="telL2">距天心</span><b id="telV2">117.9 m</b></div>
+          <div><span id="telL3">朝向 · 仰角</span><b id="telV3">000° · +11°</b></div>
+          <div><span id="telL4">星屑</span><b id="telV4">0 / 5</b></div>
+        </div>
+        <div class="hud-left-foot"><span class="pulse" aria-hidden="true"></span><span id="footNote">内壁视界 · 全向曲率上坡</span></div>
+      </aside>
+
+      <aside class="hud-map inside-only" id="hudMap" aria-hidden="true">
+        <div class="map-frame"><canvas id="minimap" width="320" height="320"></canvas></div>
+        <div class="map-caption"><span>内壁罗盘</span><span id="mapHeading">N 000°</span></div>
+      </aside>
+
+      <div class="crosshair inside-only" id="crosshair" aria-hidden="true"><span></span></div>
+
+      <div class="prompt inside-only" id="prompt" role="status" aria-live="polite">
+        <kbd>E</kbd><span id="promptText"></span>
+      </div>
+
+      <section class="dialogue" id="dialogue" aria-live="polite">
+        <div class="dialogue-head">
+          <span class="dialogue-name" id="dlgName"></span>
+          <span class="dialogue-role" id="dlgRole"></span>
+        </div>
+        <p id="dlgText"></p>
+        <div class="dialogue-foot">
+          <span class="dialogue-count" id="dlgCount"></span>
+          <span class="dialogue-next" id="dlgNext"><kbd>E</kbd> 继续</span>
+        </div>
+      </section>
+
+      <div class="lock-hint" id="lockHint"><span class="mouse-ico" aria-hidden="true"></span>点击画面锁定鼠标环视 <kbd>Esc</kbd> 释放</div>
+
+      <div class="controls inside-only" id="controlsInside">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span>
+        <span><kbd>Shift</kbd> 疾行</span>
+        <span><kbd>Space</kbd> 跃起</span>
+        <span><kbd>E</kbd> 交互</span>
+        <span><kbd>V</kbd> 换视角</span>
+        <span><kbd>T</kbd> 晨昏</span>
+        <span><kbd>R</kbd> 归位</span>
+        <span><kbd>I</kbd> 关于</span>
+      </div>
+      <div class="controls outside-only" id="controlsOutside">
+        <span>拖拽 旋转球体</span>
+        <span>滚轮 缩放</span>
+        <span><kbd>V</kbd> 回到球内</span>
+        <span><kbd>T</kbd> 切换晨昏</span>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <section class="intro" id="intro" aria-label="开始">
+        <div class="intro-inner">
+          <div class="intro-kicker"><span class="rule"></span>A WORLD INSIDE A SPHERE<span class="rule"></span></div>
+          <h1 class="intro-title"><span class="sr-only">内穹 · HOLLOW — 球内世界：</span>所有方向，<em>都是上坡。</em></h1>
+          <p class="intro-copy">
+            你站在一只半径一百二十米的空心球壳内壁上。道路、房屋与草木都朝着球心生长；抬头，对面的山坡正倒悬在你的天空里。
+          </p>
+          <div class="intro-actions">
+            <button type="button" class="btn-primary" id="enterBtn">
+              <span>走进内穹</span>
+              <small>点击画面 · 锁定鼠标开始漫游</small>
+            </button>
+            <button type="button" class="btn-ghost" id="peekBtn">先从球外看一眼</button>
+          </div>
+          <p class="intro-foot">WASD 行走 · Shift 疾行 · Space 跃起 · E 交互 · V 切换视角</p>
+          <a class="intro-about" id="aboutLinkIntro" href="#about">阅读图文导览：这个世界如何运转 · About this world</a>
+        </div>
+      </section>
+
+      <div class="touch-ui inside-only" id="touchUI" aria-hidden="true">
+        <div class="joy" id="joy"><div class="joy-knob" id="joyKnob"></div></div>
+        <div class="touch-buttons">
+          <button type="button" class="touch-btn" id="touchInteract">E<small>交互</small></button>
+          <button type="button" class="touch-btn" id="touchJump">跃<small>跳起</small></button>
+        </div>
+      </div>
+
+      <div class="fade-flash" id="fadeFlash" aria-hidden="true"></div>
+
+      <div class="loading" id="loading">
+        <div class="loading-inner">
+          <div class="loading-seal" aria-hidden="true">穹</div>
+          <div class="loading-text" id="loadingText">正在向球心收拢光线…</div>
+          <div class="loading-bar"><i></i></div>
+        </div>
+      </div>
+    </main>
+    <article
+      class="about-panel"
+      id="about"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="aboutTitle"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <div class="about-card">
+        <header class="about-head">
+          <div class="about-kicker"><span class="rule"></span>ABOUT THIS WORLD · 关于本作</div>
+          <h2 id="aboutTitle">内穹 · HOLLOW — 球内世界</h2>
+          <p class="about-lede">
+            一座全部建在巨大球壳内壁上的可交互 Web3D 世界。重力指向球心，所以无论往哪个方向走，脚下都在向上弯。下面从世界观、玩法、操作到技术实现，完整介绍这只「倒置的碗」。
+          </p>
+          <div class="about-meta">
+            <span>作者 · Rust Fisher</span><span>发布 · 2026-12-24</span><span>Three.js 0.188 · WebGL 2</span><span>约 4 分钟阅读</span>
+          </div>
+          <a class="about-close" id="aboutClose" href="#" aria-label="关闭介绍并返回场景"><span aria-hidden="true">×</span> 返回场景</a>
+        </header>
+
+        <nav class="about-toc" aria-label="文章目录">
+          <a href="#about-zh">中文导览</a>
+          <a href="#about-why">为什么全是上坡</a>
+          <a href="#about-do">可以做什么</a>
+          <a href="#about-tech">技术说明</a>
+          <a href="#about-faq">常见问题</a>
+          <a href="#about-en" lang="en">English</a>
+        </nav>
+
+        <section class="about-section" id="about-zh" lang="zh-CN">
+          <h2>内穹 · HOLLOW 是什么？</h2>
+          <p>
+            内穹（HOLLOW）是一只半径 120 米的中空球壳。这里没有「星球表面」：道路、31 栋房屋、植被、11 位居民和会发光的星屑全部长在球壳的<strong>内壁</strong>上，球心悬着一枚被称作「天心」的太阳。你从初光广场出发，脚下是弧形的土地，抬头是对面倒悬的山坡、云带与灯火。
+          </p>
+          <p>
+            作品由 Rust Fisher 用 Three.js、TypeScript 与 Vite 制作，是一次「AI 辅助 + 程序化生成」的 Web3D 实验：不加载任何外部模型、贴图、字体或音频，几何、着色器、贴图与音效都在浏览器中实时生成。
+          </p>
+          <figure class="about-figure">
+            <img
+              src="./images/seo/outside-day.jpg"
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              alt="内穹 · HOLLOW 球外俯瞰：被掀开 55° 的球壳、铜环浑天仪与开口内的灯谷聚落和天心"
+            />
+            <figcaption>球外视角：掀开 55° 球冠的「星灯」，开口里是内壁上的灯谷聚落、道路与 31 栋房屋。</figcaption>
+          </figure>
+          <h3 id="about-why">为什么说「所有方向，都是上坡」？</h3>
+          <p>
+            站在球壳内壁时，你的「上方」永远指向球心。沿球面走 <em>d</em> 米，相对出发点的切平面，地面已经抬升：
+          </p>
+          <code class="formula">Δh ≈ d² / (2R)，R = 120 m → 走 20 m 约抬升 1.67 m</code>
+          <p>
+            更直观的是视线：眼高 1.68 米时，平视的光线约 20 米就重新碰到向上弯的地面；要看到 98 米外的天心观测所，需要抬头约 23°；要看到正对面的内壁与天心，就要抬头 90°。地平线不是一条平线，而是一圈向上收拢的碗沿——这正是「内穹」与标语「所有方向，都是上坡」的由来。
+          </p>
+          <p>
+            交互如实呈现了这条几何事实：HUD 实时显示「曲率上坡 +1.7 m / 20 m」，移动沿球面测地线前进，相机始终以脚下法线为上。球壳曲率本身不做功，只有局部地形起伏会带来轻微的坡度阻力。
+          </p>
+          <figure class="about-figure">
+            <img
+              src="./images/seo/inside-heart-sun-day.jpg"
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              alt="在初光广场抬头仰望内穹：球心天心、云带、对面倒悬的山坡与一名居民"
+            />
+            <figcaption>抬头看：云带之下是球心天心，对面山坡上的树木与居民正倒悬在你的天空里。</figcaption>
+          </figure>
+
+          <h3 id="about-do">可以做什么？</h3>
+          <ul>
+            <li><strong>球内漫游</strong>：第一人称沿球面行走、疾行与跃起，走进灯谷大街、十字集市与观星径，与 11 位有名字和台词的居民交谈；靠近 5 枚星屑即可收集。</li>
+            <li><strong>球外观察</strong>：按 <kbd>V</kbd> 切到球外，球壳被掀开 55°，露出 11 米厚的岩层切面、铜环浑天仪，以及开口里完整的灯谷聚落。</li>
+            <li><strong>调谐晨昏</strong>：在灯谷大街尽头（约 98 米弧长）的天心观测所前按 <kbd>E</kbd>，让天心在晨光与灯火暮色之间平滑过渡；集齐 5 枚星屑，塔尖晶石会更亮。</li>
+            <li><strong>键盘与触屏</strong>：桌面端 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + 鼠标 + <kbd>Shift</kbd>/<kbd>Space</kbd>/<kbd>E</kbd>/<kbd>V</kbd>/<kbd>T</kbd>/<kbd>R</kbd>/<kbd>I</kbd>；手机与平板提供左摇杆、右半屏环视与「跃 / E」按钮。</li>
+          </ul>
+          <figure class="about-figure">
+            <img
+              src="./images/seo/inside-market-dusk.jpg"
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              alt="内穹暮色中的十字集市：暖色窗灯、条纹摊棚、居民与远处亮起的观测所"
+            />
+            <figcaption>暮色中的十字集市：窗火、檐灯与观测所晶石沿球壁次第亮起。</figcaption>
+          </figure>
+
+          <h3 id="about-tech">技术说明</h3>
+          <p>
+            地形由解析高度场（3D Perlin 噪声 + 远山遮罩 + 道路/广场压平）驱动细分二十面体球，约 8.2 万三角形；城镇全部静态构件合并为 2 个网格，植被用 8 个实例化网格承载 6,970 个对象；天心与剖切外壳由自定义 GLSL 着色器实时绘制。高质量档使用 4× MSAA 与 Bloom，均衡档直接渲染并降低阴影分辨率，帧率持续偏低时会自动降级。工程基于 Three.js 0.188、TypeScript 5.9 与 Vite 8.4，完整推导见项目内的设计文档。
+          </p>
+          <figure class="about-figure">
+            <img
+              src="./images/seo/observatory-dusk.jpg"
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              alt="暮色中的天心观测所：阶梯圆塔、发光玫瑰窗与塔尖悬浮的青色晶石"
+            />
+            <figcaption>上坡 98 米的天心观测所：在塔前按 E 可调谐晨昏，集齐星屑后晶石会更亮。</figcaption>
+          </figure>
+          <h3 id="about-faq">常见问题</h3>
+          <dl class="faq-list">
+            <dt>内穹 · HOLLOW 是什么？</dt>
+            <dd>它是一个全部建在巨大球壳内壁上的 Web3D 世界：道路、房屋、植被与居民都位于球壳内侧，球心悬着发光的天心。作品由 Rust Fisher 使用 Three.js 与 TypeScript 制作，在浏览器中直接运行，无需安装。</dd>
+            <dt>为什么说“所有方向，都是上坡”？</dt>
+            <dd>因为你站在半径 120 米的球壳内壁，重力指向球心。沿球面走 20 米，相对出发时的切平面已经抬升约 1.67 米；无论朝哪个方向，地面都在向上弯。平视约 20 米就会看到地形升到视线以上，抬头则能看到对面倒悬的山坡与天心。</dd>
+            <dt>内穹可以怎么玩？需要安装吗？</dt>
+            <dd>无需安装，免费，直接在支持 WebGL 2 的桌面或手机浏览器打开。按 V 在球内第一人称与球外俯瞰之间切换，按 E 与 11 位居民交谈或在观测塔前调谐天心，收集散落的 5 枚星屑，按 T 切换晨光与暮色。</dd>
+          </dl>
+        </section>
+
+        <section class="about-section about-en" id="about-en" lang="en">
+          <h2>What is Hollow World (内穹 · HOLLOW)?</h2>
+          <p>
+            Hollow World is an explorable Web3D scene built on the <strong>inside</strong> of a giant hollow sphere. Instead of standing on a planet's outer crust, you walk on the concave inner shell: a 120-metre-radius bowl whose centre holds a glowing Heart-Sun, whose people live in a lantern-lit valley, and whose opposite hills hang upside down above you.
+          </p>
+          <p>
+            It was created by Rust Fisher with Three.js, TypeScript and Vite as an experiment in AI-assisted, fully procedural 3D. Nothing is downloaded except the app itself: terrain, buildings, trees, sky, textures, lighting, sound effects and even the cutaway shell are generated in the browser.
+          </p>
+
+          <h3 id="about-why-en">Why is every direction uphill?</h3>
+          <p>
+            On the inner surface, "up" always points toward the sphere's centre. Walk <em>d</em> metres along the shell and the ground rises above your original tangent plane by Δh ≈ d²/(2R). With R = 120 m, a 20 m walk lifts the terrain by about 1.67 m. Because the surface curves upward in every direction, a horizontal gaze meets rising ground roughly 20 m ahead; the Observatory 98 m away sits about 23° above your horizon, and the far side of the world is directly overhead. The HUD makes the geometry visible in real time (+1.7 m / 20 m).
+          </p>
+
+          <h3 id="about-do-en">What can you do?</h3>
+          <ul>
+            <li><strong>Explore on foot</strong>: walk, sprint and jump along the inner shell; talk to 11 named residents; collect 5 star shards.</li>
+            <li><strong>Step outside (V)</strong>: a cutaway orrery view opens a 55° cap, revealing an 11 m-thick rock rim, a bronze ring and armillary hoops around the diorama village inside.</li>
+            <li><strong>Tune the Heart-Sun</strong>: press E at the Zenith Observatory, 98 m uphill, to blend between morning and lantern dusk. Collecting all 5 shards brightens the crystal on the tower.</li>
+            <li><strong>Play your way</strong>: keyboard and mouse on desktop, or virtual joystick, drag-to-look and Jump / Interact buttons on touch screens.</li>
+          </ul>
+          <h3 id="about-tech-en">How is it built?</h3>
+          <p>
+            A single-page WebGL 2 application (Three.js 0.188, TypeScript 5.9, Vite 8.4) with no runtime UI framework. A 40,962-vertex icosphere terrain is displaced by an analytic height field; 31 houses, four market stalls, a gate, a pavilion and an observatory are merged into two draw calls; 1,750 trees, 2,800 grass tufts, bushes, rocks and flowers are instanced across the shell. The Heart-Sun, cloud banks, fireflies and the 55° cutaway are rendered with custom GLSL shaders and additive materials. Bloom, ACES tone mapping, exponential fog and two interpolated lighting moods complete the look.
+          </p>
+
+          <h3 id="about-faq-en">FAQ</h3>
+          <dl class="faq-list">
+            <dt>What is Hollow World (内穹 · HOLLOW)?</dt>
+            <dd>Hollow World is an interactive Web3D scene whose entire landscape is built on the inner surface of a giant hollow sphere. A glowing Heart-Sun hangs at the centre, gravity points inward, and 11 named residents live in a lantern-lit settlement on the shell. It is built with Three.js and TypeScript and runs directly in the browser.</dd>
+            <dt>Why does every direction feel uphill in Hollow World?</dt>
+            <dd>You stand on the inside of a 120 m radius shell. After walking 20 m along the surface, the ground is already about 1.67 m above your starting tangent plane, and the terrain curves upward in every direction. Looking straight ahead meets the rising ground in roughly 20 m; looking up reveals the opposite hills, cloud banks and the Heart-Sun.</dd>
+            <dt>Is Hollow World free, and does it work on mobile?</dt>
+            <dd>Yes. The demo is free, needs no install or plugin, and runs in modern desktop and mobile browsers with WebGL 2. Touch screens get a virtual joystick, drag-to-look on the right half of the screen, and Jump / Interact buttons; an Exterior Orrery view lets you orbit the cutaway globe.</dd>
+            <dt>How was Hollow World built?</dt>
+            <dd>It is a single-page WebGL 2 application built with Three.js 0.188, TypeScript and Vite. Everything is procedural: the icosphere terrain, merged town geometry, instanced vegetation, GLSL shaders for the Heart-Sun and cutaway shell, Canvas textures and WebAudio sound effects. First-person movement uses geodesic stepping on the sphere with a parallel-transported heading.</dd>
+          </dl>
+        </section>
+
+        <footer class="about-foot">
+          <a class="about-back" href="#" data-about-close>← 返回内穹场景</a>
+          <span>继续探索：</span>
+          <a href="/ai/ai-demos-summary/">全部 AI Web Demos</a>
+          <a href="/about/">关于作者 Rust Fisher</a>
+          <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">Three.js 官网</a>
+          <span class="about-updated">最后更新 · 2026-12-24</span>
+        </footer>
+
+        <section class="about-ads" id="about-ads" aria-label="Advertisement">
+          <p class="about-ads-note">Advertisement · 广告</p>
+          <!-- webdemo-2026-12-10 -->
+          <ins
+            class="adsbygoogle"
+            style="display: block"
+            data-ad-client="ca-pub-7286632197002340"
+            data-ad-slot="1978117332"
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          ></ins>
+        </section>
+      </div>
+    </article>
+    <noscript>
+      <style>#app{display:none!important}body{background:#061216!important;overflow:auto!important}.about-panel{background:#061216!important;display:block!important;position:static!important;overflow:visible!important}.about-close,.about-toc,.skip-link{display:none!important}</style>
+      <p class="noscript-note">内穹需要启用 JavaScript 与 WebGL 2 才能进行交互；下面是完整的图文介绍与常见问题。</p>
+    </noscript>
+  </body>
+</html>
