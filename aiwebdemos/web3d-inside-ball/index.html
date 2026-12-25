@@ -206,9 +206,9 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/main-CV4B_yf6.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vegetation-CKUcI73z.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-DJVPUJaL.css">
+    <script type="module" crossorigin src="./assets/main-D6XPHFtc.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vegetation-CurflIPd.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-B5s8Q4A4.css">
   </head>
   <body class="mode-inside intro-open">
     <a class="skip-link" href="#about" data-i18n="a11y.skipToAbout">跳到作品介绍 · Skip to about this world</a>
@@ -287,12 +287,32 @@
         <div class="hud-left-foot"><span class="pulse" aria-hidden="true"></span><span id="footNote">内壁视界 · 全向曲率上坡</span></div>
       </aside>
 
+      <aside class="quest-hud inside-only" id="questHud" aria-label="灯谷的暮色之约">
+        <button type="button" class="quest-line" id="questLine" aria-expanded="false" aria-controls="questDetails">
+          <span class="quest-dot" aria-hidden="true"></span>
+          <span class="quest-text" id="questText" aria-live="polite"></span>
+          <span class="quest-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="quest-details" id="questDetails" hidden>
+          <p class="quest-details-title" id="questTitle"></p>
+          <ol class="quest-steps" id="questSteps"></ol>
+          <button type="button" class="quest-reset" id="questReset"></button>
+        </div>
+      </aside>
+
       <aside class="hud-map inside-only" id="hudMap" aria-hidden="true">
         <div class="map-frame"><canvas id="minimap" width="320" height="320"></canvas></div>
         <div class="map-caption"><span data-i18n="hud.compass">内壁罗盘</span><span id="mapHeading">N 000°</span></div>
       </aside>
 
       <div class="crosshair inside-only" id="crosshair" aria-hidden="true"><span></span></div>
+
+      <div class="scope-overlay" id="scopeOverlay" aria-hidden="true">
+        <div class="scope-vignette"></div>
+        <div class="scope-reticle"></div>
+        <div class="scope-label" id="scopeLabel"></div>
+        <div class="scope-hint" id="scopeHint"></div>
+      </div>
 
       <div class="prompt inside-only" id="prompt" role="status" aria-live="polite">
         <kbd>E</kbd><span id="promptText"></span>
