@@ -94,7 +94,7 @@
             "primaryImageOfPage": { "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#primaryimage" },
             "breadcrumb": { "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#breadcrumb" },
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24"
+            "dateModified": "2026-12-26"
           },
           {
             "@type": "ImageObject",
@@ -136,14 +136,14 @@
             "isPartOf": { "@id": "https://en.rustfisher.com/#website" },
             "mainEntityOfPage": { "@id": "https://en.rustfisher.com/aiwebdemos/web3d-inside-ball/#webpage" },
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "featureList": [
               "First-person geodesic walking on the inner surface of a 120 m hollow sphere with gravity toward the centre",
               "Cutaway exterior orrery view with orbit controls and a synchronised 55-degree terrain cutaway",
               "11 named NPC residents, 5 collectible star shards and observatory mood tuning",
               "Morning and lantern-dusk lighting moods blended across fog, lights, windows, clouds and bloom",
               "Keyboard, mouse and touch controls with a circular minimap and bilingual guide",
-              "Fully procedural Three.js world: no external models, textures, fonts or audio files"
+              "Fully procedural Three.js world with one bundled low-poly dove GLB: no external network models, textures, fonts or audio files"
             ],
             "about": [
               { "@type": "Thing", "name": "Hollow sphere world", "description": "A world whose entire landscape lives on the inner surface of a hollow sphere." },
@@ -181,7 +181,7 @@
           {
             "@type": "Question",
             "name": "内穹可以怎么玩？需要安装吗？",
-            "acceptedAnswer": { "@type": "Answer", "text": "无需安装，免费，直接在支持 WebGL 2 的桌面或手机浏览器打开。按 V 在球内第一人称与球外俯瞰之间切换，按 E 与 11 位居民交谈或在观测塔前调谐天心，收集散落的 5 枚星屑，按 T 切换晨光与暮色。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "无需安装，免费，直接在支持 WebGL 2 的桌面或手机浏览器打开。按 V 在球内第一人称与球外俯瞰之间切换，按 E 与 11 位居民交谈或在观测塔前调谐天心，收集散落的 5 枚星屑，按 T 切换晨光与暮色。走近初光亭敲响铜钟会惊起屋脊上的白鸽，在石阶旁撒下面包屑能把它们引到低空；完成「檐下的回信」后，还会有一只白鸽伴你低飞。" }
           },
           {
             "@type": "Question",
@@ -196,19 +196,19 @@
           {
             "@type": "Question",
             "name": "Is Hollow World free, and does it work on mobile?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The demo is free, needs no install or plugin, and runs in modern desktop and mobile browsers with WebGL 2. Touch screens get a virtual joystick, drag-to-look on the right half of the screen, and Jump / Interact buttons; an Exterior Orrery view lets you orbit the cutaway globe." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The demo is free, needs no install or plugin, and runs in modern desktop and mobile browsers with WebGL 2. Touch screens get a virtual joystick, drag-to-look on the right half of the screen, and Jump / Interact buttons; an Exterior Orrery view lets you orbit the cutaway globe. A stroke of the pavilion bell wheels the white doves off the roof, and breadcrumbs by the steps bring them low over the square; after the letter chain, one dove will pace your steps and bring the reply." }
           },
           {
             "@type": "Question",
             "name": "How was Hollow World built?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It is a single-page WebGL 2 application built with Three.js 0.188, TypeScript and Vite. Everything is procedural: the icosphere terrain, merged town geometry, instanced vegetation, GLSL shaders for the Heart-Sun and cutaway shell, Canvas textures and WebAudio sound effects. First-person movement uses geodesic stepping on the sphere with a parallel-transported heading." }
+            "acceptedAnswer": { "@type": "Answer", "text": "It is a single-page WebGL 2 application built with Three.js 0.188, TypeScript and Vite. Almost everything is procedural: the icosphere terrain, merged town geometry, instanced vegetation, GLSL shaders for the Heart-Sun and cutaway shell, Canvas textures and WebAudio sound effects; six white doves use one bundled 22 KB GLB merged into three instanced draw calls and fetched after first paint. First-person movement uses geodesic stepping on the sphere with a parallel-transported heading." }
           }
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/main-D6XPHFtc.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vegetation-CurflIPd.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-B5s8Q4A4.css">
+    <script type="module" crossorigin src="./assets/main-2M_xggQj.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/geometry-DvjXUx3z.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-dLFWg6zo.css">
   </head>
   <body class="mode-inside intro-open">
     <a class="skip-link" href="#about" data-i18n="a11y.skipToAbout">跳到作品介绍 · Skip to about this world</a>
@@ -276,7 +276,7 @@
         <div class="eyebrow"><span class="rule"></span><span id="regionEn">FIRSTLIGHT SQUARE</span></div>
         <h2 id="regionName">初光广场</h2>
         <p class="region-desc" id="regionDesc">
-          站在这只空心之碗的底部。无论望向哪一边，对面的屋顶都倒悬着朝你生长。
+          站在这只空心之碗的底部，无论望向哪一边，对面的屋顶都倒悬着朝你生长。初光亭的铜钟一响，屋脊上的白鸽便惊起盘旋；石阶旁若撒落一把面包屑，它们又会压低翅膀，贴着广场回旋。
         </p>
         <div class="telemetry">
           <div><span id="telL1">曲率上坡</span><b id="telV1">+1.7 m / 20 m</b></div>
@@ -296,6 +296,11 @@
         <div class="quest-details" id="questDetails" hidden>
           <p class="quest-details-title" id="questTitle"></p>
           <ol class="quest-steps" id="questSteps"></ol>
+          <div class="quest-codex" id="questCodex" hidden>
+            <p class="quest-codex-title" id="questCodexTitle"></p>
+            <ul class="quest-codex-list" id="questCodexList"></ul>
+          </div>
+          <div class="quest-tabs" id="questTabs" role="tablist"></div>
           <button type="button" class="quest-reset" id="questReset"></button>
         </div>
       </aside>
@@ -361,7 +366,7 @@
             <span class="sr-only" data-i18n="intro.titleSr">内上 · HOLLOW — 球内世界：</span><span data-i18n="intro.titleA">所有方向，</span><em data-i18n="intro.titleB">都是上坡。</em>
           </h1>
           <p class="intro-copy" data-i18n="intro.copy">
-            你站在一只半径一百二十米的空心球壳内壁上。道路、房屋与草木都朝着球心生长；抬头，对面的山坡正倒悬在你的天空里。
+            你站在一只半径一百二十米的空心球壳内壁上。道路、房屋与草木都朝着球心生长；抬头，对面的山坡正倒悬在你的天空里，白鸽偶尔掠过檐角。
           </p>
           <div class="intro-actions">
             <button type="button" class="btn-primary" id="enterBtn">
@@ -407,10 +412,10 @@
           <div class="about-kicker"><span class="rule"></span><span data-i18n="about.kicker">ABOUT THIS WORLD · 关于本作</span></div>
           <h2 id="aboutTitle" data-i18n="about.title">内穹 · HOLLOW — 球内世界</h2>
           <p class="about-lede" data-i18n="about.lede">
-            一座全部建在巨大球壳内壁上的可交互 Web3D 世界。重力指向球心，所以无论往哪个方向走，脚下都在向上弯。下面从世界观、玩法、操作到技术实现，完整介绍这只「倒置的碗」。
+            一座全部建在巨大球壳内壁上的可交互 Web3D 世界。重力指向球心，所以无论往哪个方向走，脚下都在向上弯。下面从世界观、玩法、互动设计到技术实现，完整介绍这只「倒置的碗」。
           </p>
           <div class="about-meta">
-            <span data-i18n="about.metaAuthor">作者 · Rust Fisher</span><span data-i18n="about.metaDate">发布 · 2026-12-24</span><span>Three.js 0.188 · WebGL 2</span><span data-i18n="about.metaRead">约 4 分钟阅读</span>
+            <span data-i18n="about.metaAuthor">作者 · Rust Fisher</span><span data-i18n="about.metaDate">发布 · 2026-12-24</span><span>Three.js 0.188 · WebGL 2</span><span data-i18n="about.metaRead">约 5 分钟阅读</span>
           </div>
           <a class="about-close" id="aboutClose" href="#" aria-label="关闭介绍并返回场景" data-i18n-aria-label="about.closeAria"><span aria-hidden="true">×</span> <span data-i18n="about.close">返回场景</span></a>
         </header>
@@ -419,6 +424,7 @@
           <a href="#about-zh" data-i18n="about.tocZh">中文导览</a>
           <a href="#about-why" data-i18n="about.tocWhy">为什么全是上坡</a>
           <a href="#about-do" data-i18n="about.tocDo">可以做什么</a>
+          <a href="#about-interact" data-i18n="about.tocInteract">互动与操作</a>
           <a href="#about-tech" data-i18n="about.tocTech">技术说明</a>
           <a href="#about-faq" data-i18n="about.tocFaq">常见问题</a>
           <a href="#about-en" lang="en" data-i18n="about.tocEn">English</a>
@@ -428,10 +434,10 @@
         <section class="about-section" id="about-zh" lang="zh-CN">
           <h2>内穹 · HOLLOW 是什么？</h2>
           <p>
-            内穹（HOLLOW）是一只半径 120 米的中空球壳。这里没有「星球表面」：道路、31 栋房屋、植被、11 位居民和会发光的星屑全部长在球壳的<strong>内壁</strong>上，球心悬着一枚被称作「天心」的太阳。你从初光广场出发，脚下是弧形的土地，抬头是对面倒悬的山坡、云带与灯火。
+            内穹（HOLLOW）是一只半径 120 米的中空球壳。这里没有「星球表面」：道路、31 栋房屋、植被、11 位居民和会发光的星屑全部长在球壳的<strong>内壁</strong>上，球心悬着一枚被称作「天心」的太阳。白鸽在屋脊与半空之间盘旋，偶尔歇在檐角，看着旅人沿弧面走来。你从初光广场出发，脚下是弧形的土地，抬头是对面倒悬的山坡、云带与灯火。
           </p>
           <p>
-            作品由 Rust Fisher 用 Three.js、TypeScript 与 Vite 制作，是一次「AI 辅助 + 程序化生成」的 Web3D 实验：不加载任何外部模型、贴图、字体或音频，几何、着色器、贴图与音效都在浏览器中实时生成。
+            作品由 Rust Fisher 用 Three.js、TypeScript 与 Vite 制作，是一次「AI 辅助 + 程序化生成」的 Web3D 实验：除了一只随作品打包的低模白鸽（GLB，约 22 KB，首帧后才按需加载），不加载任何外部模型、贴图、字体或音频，几何、着色器、贴图与音效都在浏览器中实时生成。
           </p>
           <figure class="about-figure">
             <img
@@ -470,12 +476,12 @@
           </figure>
 
           <h3 id="about-do">可以做什么？</h3>
-          <ul>
-            <li><strong>球内漫游</strong>：第一人称沿球面行走、疾行与跃起，走进灯谷大街、十字集市与观星径，与 11 位有名字和台词的居民交谈；靠近 5 枚星屑即可收集。</li>
-            <li><strong>球外观察</strong>：按 <kbd>V</kbd> 切到球外，球壳被掀开 55°，露出 11 米厚的岩层切面、铜环浑天仪，以及开口里完整的灯谷聚落。</li>
-            <li><strong>调谐晨昏</strong>：在灯谷大街尽头（约 98 米弧长）的天心观测所前按 <kbd>E</kbd>，让天心在晨光与灯火暮色之间平滑过渡；集齐 5 枚星屑，塔尖晶石会更亮。</li>
-            <li><strong>键盘与触屏</strong>：桌面端 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + 鼠标 + <kbd>Shift</kbd>/<kbd>Space</kbd>/<kbd>E</kbd>/<kbd>V</kbd>/<kbd>T</kbd>/<kbd>R</kbd>/<kbd>I</kbd>；手机与平板提供左摇杆、右半屏环视与「跃 / E」按钮。</li>
-          </ul>
+          <p>
+            从初光广场出发，沿着向上弯去的灯谷大街走，31 栋房屋的门都可以推开，11 位居民会在檐下同你搭话；散落在各处的五枚星屑，走近便会自己亮起来。街巷里还藏着许多会回应你的小事：初光亭的铜钟一响，屋脊上的白鸽便惊起盘旋，石阶旁若撒落一把面包屑，它们又会压低翅膀，贴着广场回旋；走完「檐下的回信」那圈传话，还会有一只白鸽循着你的脚步低飞，衔来回信。
+          </p>
+          <p>
+            想换个角度看这只碗，按 <kbd>V</kbd> 退到球外：球壳被掀开 55°，岩层切面、铜环浑天仪与整条灯谷一起悬在星仪里。走到上坡尽头的天心观测所，在塔前按 <kbd>E</kbd>，能让天心从晨光缓缓落入灯火暮色；集齐五枚星屑，塔尖的晶石会亮得更久。
+          </p>
           <figure class="about-figure">
             <img
               src="./images/seo/inside-market-dusk.jpg"
@@ -489,9 +495,17 @@
             <figcaption>暮色中的十字集市：窗火、檐灯与观测所晶石沿球壁次第亮起。</figcaption>
           </figure>
 
+          <h3 id="about-interact">互动是怎样发生的？</h3>
+          <p>
+            这里没有背包、菜单或弹出的任务面板。互动都发生在你站定的地方：走近铜钟、长凳、食盆、门、居民或观测塔，让视线朝向它，屏幕下方才会浮出一行很轻的提示；按 <kbd>E</kbd>，就等于把那件事做了。触屏上，同一个动作交给右下角的「E」按钮。提示不打断画面，也不催你——它只是确认你已经站到了该在的位置。
+          </p>
+          <p>
+            每件东西都用场景本身回应你：钟声沿着球壁滚远，顺手惊起檐上的白鸽；面包屑落在石阶，鸽群便压低翅膀围过来；坐上长凳，屋檐和风铃会慢下来；观测塔把整座灯谷从晨光调成暮色。桌面用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走、鼠标环视、<kbd>Shift</kbd>/<kbd>Space</kbd> 疾行与跃起，<kbd>V</kbd>/<kbd>T</kbd>/<kbd>R</kbd>/<kbd>I</kbd>/<kbd>L</kbd> 切换视角与界面；触屏以左摇杆、右半屏拖动和「跃 / E」按钮对应。熟悉之后，几乎不需要再想起这些键。
+          </p>
+
           <h3 id="about-tech">技术说明</h3>
           <p>
-            地形由解析高度场（3D Perlin 噪声 + 远山遮罩 + 道路/广场压平）驱动细分二十面体球，约 8.2 万三角形；城镇全部静态构件合并为 2 个网格，植被用 8 个实例化网格承载 6,970 个对象；天心与剖切外壳由自定义 GLSL 着色器实时绘制。高质量档使用 4× MSAA 与 Bloom，均衡档直接渲染并降低阴影分辨率，帧率持续偏低时会自动降级。工程基于 Three.js 0.188、TypeScript 5.9 与 Vite 8.4，完整推导见项目内的设计文档。
+            地形由解析高度场（3D Perlin 噪声 + 远山遮罩 + 道路/广场压平）驱动细分二十面体球，约 8.2 万三角形；城镇全部静态构件合并为 2 个网格，植被用 8 个实例化网格承载 6,970 个对象；天心与剖切外壳由自定义 GLSL 着色器实时绘制。白鸽是唯一随作品打包的模型：366 三角形、4 个纯色材质，加载时合并为单一顶点色材质并补上一对程序化副翼，6 只白鸽以 3 个实例化网格合批，首帧后才按需加载。高质量档使用 4× MSAA 与 Bloom，均衡档直接渲染并降低阴影分辨率，帧率持续偏低时会自动降级。工程基于 Three.js 0.188、TypeScript 5.9 与 Vite 8.4，完整推导见项目内的设计文档。
           </p>
           <figure class="about-figure">
             <img
@@ -503,7 +517,7 @@
               alt="暮色中的天心观测所：阶梯圆塔、发光玫瑰窗与塔尖悬浮的青色晶石"
               data-i18n-alt="about.imgObsAlt"
             />
-            <figcaption>上坡 98 米的天心观测所：在塔前按 E 可调谐晨昏，集齐星屑后晶石会更亮。</figcaption>
+            <figcaption>上坡 98 米的天心观测所：伸手贴近塔前光纹，可让天心在晨光与灯火暮色间流转；集齐星屑后晶石会更亮。</figcaption>
           </figure>
           <h3 id="about-faq">常见问题</h3>
           <dl class="faq-list">
@@ -512,17 +526,17 @@
             <dt>为什么说“所有方向，都是上坡”？</dt>
             <dd>因为你站在半径 120 米的球壳内壁，重力指向球心。沿球面走 20 米，相对出发时的切平面已经抬升约 1.67 米；无论朝哪个方向，地面都在向上弯。平视约 20 米就会看到地形升到视线以上，抬头则能看到对面倒悬的山坡与天心。</dd>
             <dt>内穹可以怎么玩？需要安装吗？</dt>
-            <dd>无需安装，免费，直接在支持 WebGL 2 的桌面或手机浏览器打开。按 V 在球内第一人称与球外俯瞰之间切换，按 E 与 11 位居民交谈或在观测塔前调谐天心，收集散落的 5 枚星屑，按 T 切换晨光与暮色。</dd>
+            <dd>无需安装，免费，直接在支持 WebGL 2 的桌面或手机浏览器打开。按 V 在球内第一人称与球外俯瞰之间切换，按 E 与 11 位居民交谈或在观测塔前调谐天心，收集散落的 5 枚星屑，按 T 切换晨光与暮色。走近初光亭敲响铜钟会惊起屋脊上的白鸽，在石阶旁撒下面包屑能把它们引到低空；完成「檐下的回信」后，还会有一只白鸽伴你低飞，衔来回信。</dd>
           </dl>
         </section>
 
         <section class="about-section about-en" id="about-en" lang="en">
           <h2>What is Hollow World (内穹 · HOLLOW)?</h2>
           <p>
-            Hollow World is an explorable Web3D scene built on the <strong>inside</strong> of a giant hollow sphere. Instead of standing on a planet's outer crust, you walk on the concave inner shell: a 120-metre-radius bowl whose centre holds a glowing Heart-Sun, whose people live in a lantern-lit valley, and whose opposite hills hang upside down above you.
+            Hollow World is an explorable Web3D scene built on the <strong>inside</strong> of a giant hollow sphere. Instead of standing on a planet's outer crust, you walk on the concave inner shell: a 120-metre-radius bowl whose centre holds a glowing Heart-Sun, whose people live in a lantern-lit valley, whose white doves wheel between roof ridges and open air, and whose opposite hills hang upside down above you.
           </p>
           <p>
-            It was created by Rust Fisher with Three.js, TypeScript and Vite as an experiment in AI-assisted, fully procedural 3D. Nothing is downloaded except the app itself: terrain, buildings, trees, sky, textures, lighting, sound effects and even the cutaway shell are generated in the browser.
+            It was created by Rust Fisher with Three.js, TypeScript and Vite as an experiment in AI-assisted, procedural 3D. Nothing is downloaded from outside except the app itself and one bundled low-poly dove (a 22 KB GLB fetched lazily after first paint): terrain, buildings, trees, sky, textures, lighting, sound effects and even the cutaway shell are generated in the browser.
           </p>
 
           <h3 id="about-why-en">Why is every direction uphill?</h3>
@@ -531,15 +545,23 @@
           </p>
 
           <h3 id="about-do-en">What can you do?</h3>
-          <ul>
-            <li><strong>Explore on foot</strong>: walk, sprint and jump along the inner shell; talk to 11 named residents; collect 5 star shards.</li>
-            <li><strong>Step outside (V)</strong>: a cutaway orrery view opens a 55° cap, revealing an 11 m-thick rock rim, a bronze ring and armillary hoops around the diorama village inside.</li>
-            <li><strong>Tune the Heart-Sun</strong>: press E at the Zenith Observatory, 98 m uphill, to blend between morning and lantern dusk. Collecting all 5 shards brightens the crystal on the tower.</li>
-            <li><strong>Play your way</strong>: keyboard and mouse on desktop, or virtual joystick, drag-to-look and Jump / Interact buttons on touch screens.</li>
-          </ul>
+          <p>
+            Start at Firstlight Square and follow Lamp Valley Avenue as it bends uphill: the doors of all 31 houses open, eleven residents stop to talk beneath the eaves, and the five scattered star shards light as you approach. Smaller things answer you too — one stroke of the bronze bell wheels the white doves off the pavilion roof, a handful of breadcrumbs by the steps draws them low over the square, and once you have carried the round of "A Reply Under the Eaves", a white dove will pace your steps and bring the reply.
+          </p>
+          <p>
+            Step outside with <kbd>V</kbd> to see the whole hollow opened by a 55° cap, its rock rim, armillary rings and lantern valley hanging inside the orrery. At the uphill end of the road, press <kbd>E</kbd> before the Zenith Observatory to let the Heart-Sun slide from morning into lantern dusk; gather all five shards and the crystal on the spire burns brighter.
+          </p>
+          <h3 id="about-interact-en">How do interactions work?</h3>
+          <p>
+            There is no inventory, menu or pop-up quest board. Interactions happen where you stand: walk up to the bell, a bench, the crumb dish, a door, a resident or the observatory and turn your gaze toward it, and a quiet line appears at the bottom of the screen; press <kbd>E</kbd> and the thing is done. On a touch screen the same act belongs to the round E button at the lower right. The prompt never covers the view or rushes you — it only confirms that you have come to where the action lives.
+          </p>
+          <p>
+            Each object answers with the scene itself: the bell's note rolls along the shell and startles the doves from the eaves; breadcrumbs on the steps draw the flock low; a bench slows the eaves and wind chimes; the observatory turns the whole valley from morning into dusk. On desktop, WASD walks, the mouse looks around, Shift and Space handle sprint and jump, and V / T / R / I / L switch view, mood, spawn, guide and language; touch screens mirror these with the left joystick, right-half drag and the Jump / E buttons. After a few steps the keys tend to slip from mind.
+          </p>
+
           <h3 id="about-tech-en">How is it built?</h3>
           <p>
-            A single-page WebGL 2 application (Three.js 0.188, TypeScript 5.9, Vite 8.4) with no runtime UI framework. A 40,962-vertex icosphere terrain is displaced by an analytic height field; 31 houses, four market stalls, a gate, a pavilion and an observatory are merged into two draw calls; 1,750 trees, 2,800 grass tufts, bushes, rocks and flowers are instanced across the shell. The Heart-Sun, cloud banks, fireflies and the 55° cutaway are rendered with custom GLSL shaders and additive materials. Bloom, ACES tone mapping, exponential fog and two interpolated lighting moods complete the look.
+            A single-page WebGL 2 application (Three.js 0.188, TypeScript 5.9, Vite 8.4) with no runtime UI framework. A 40,962-vertex icosphere terrain is displaced by an analytic height field; 31 houses, four market stalls, a gate, a pavilion and an observatory are merged into two draw calls; 1,750 trees, 2,800 grass tufts, bushes, rocks and flowers are instanced across the shell. The Heart-Sun, cloud banks, fireflies and the 55° cutaway are rendered with custom GLSL shaders and additive materials. Bloom, ACES tone mapping, exponential fog and two interpolated lighting moods complete the look. Six white doves come from one bundled 22 KB GLB: its four flat materials merge into a single vertex-coloured geometry, a pair of procedural wings adds eight triangles per bird, and the flock renders in three instanced draw calls after a lazy fetch that follows first paint.
           </p>
 
           <h3 id="about-faq-en">FAQ</h3>
@@ -549,9 +571,9 @@
             <dt>Why does every direction feel uphill in Hollow World?</dt>
             <dd>You stand on the inside of a 120 m radius shell. After walking 20 m along the surface, the ground is already about 1.67 m above your starting tangent plane, and the terrain curves upward in every direction. Looking straight ahead meets the rising ground in roughly 20 m; looking up reveals the opposite hills, cloud banks and the Heart-Sun.</dd>
             <dt>Is Hollow World free, and does it work on mobile?</dt>
-            <dd>Yes. The demo is free, needs no install or plugin, and runs in modern desktop and mobile browsers with WebGL 2. Touch screens get a virtual joystick, drag-to-look on the right half of the screen, and Jump / Interact buttons; an Exterior Orrery view lets you orbit the cutaway globe.</dd>
+            <dd>Yes. The demo is free, needs no install or plugin, and runs in modern desktop and mobile browsers with WebGL 2. Touch screens get a virtual joystick, drag-to-look on the right half of the screen, and Jump / Interact buttons; an Exterior Orrery view lets you orbit the cutaway globe. A stroke of the pavilion bell wheels the white doves off the roof, and breadcrumbs by the steps bring them low over the square; after the letter chain, one dove will pace your steps and bring the reply.</dd>
             <dt>How was Hollow World built?</dt>
-            <dd>It is a single-page WebGL 2 application built with Three.js 0.188, TypeScript and Vite. Everything is procedural: the icosphere terrain, merged town geometry, instanced vegetation, GLSL shaders for the Heart-Sun and cutaway shell, Canvas textures and WebAudio sound effects. First-person movement uses geodesic stepping on the sphere with a parallel-transported heading.</dd>
+            <dd>It is a single-page WebGL 2 application built with Three.js 0.188, TypeScript and Vite. Almost everything is procedural: the icosphere terrain, merged town geometry, instanced vegetation, GLSL shaders for the Heart-Sun and cutaway shell, Canvas textures and WebAudio sound effects; six white doves use one bundled 22 KB GLB merged into three instanced draw calls and fetched after first paint. First-person movement uses geodesic stepping on the sphere with a parallel-transported heading.</dd>
           </dl>
         </section>
 
@@ -561,7 +583,7 @@
           <a href="/ai/ai-demos-summary/" data-i18n="about.footerDemos">全部 AI Web Demos</a>
           <a href="/about/" data-i18n="about.footerAuthor">关于作者 Rust Fisher</a>
           <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer" data-i18n="about.footerThree">Three.js 官网</a>
-          <span class="about-updated" data-i18n="about.footerUpdated">最后更新 · 2026-12-24</span>
+          <span class="about-updated" data-i18n="about.footerUpdated">最后更新 · 2026-12-26</span>
         </footer>
 
         <section class="about-ads" id="about-ads" aria-label="Advertisement">
