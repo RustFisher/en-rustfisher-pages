@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>电子木鱼 · 赛博功德与财运计数器（Web 3D 解压小玩具）</title>
+    <meta
+      name="description"
+      content="打开即玩的 Web 3D 电子木鱼解压小玩具。支持「功德 / 财运」双模式切换，程序化 3D 木鱼与实时合成音效，每敲一下弹出一句工位摸鱼损友式安慰，纯前端本地保存计数。"
+    />
+    <meta
+      name="keywords"
+      content="电子木鱼,赛博木鱼,功德计数器,财运计数器,Web 3D,Three.js,摸鱼解压,解压小玩具,在线木鱼"
+    />
+    <meta name="author" content="RustFisher" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1a120d" />
+    <meta name="application-name" content="电子木鱼 · 功德与财运" />
+    <meta name="apple-mobile-web-app-title" content="电子木鱼" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="RustFisher Showcase" />
+    <meta property="og:title" content="电子木鱼 · 赛博功德与财运计数器" />
+    <meta
+      property="og:description"
+      content="零资源依赖的 Web 3D 电子木鱼。切换「功德 / 财运」双模式，每敲一下弹出一句损友式安慰与定制音效。"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="电子木鱼 · 赛博功德与财运计数器" />
+    <meta
+      name="twitter:description"
+      content="打开即玩的 Web 3D 电子木鱼，双模式联动 + 损友式安慰文案 + 实时合成音效。"
+    />
+
+    <!-- Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a120d'/%3E%3Cellipse cx='32' cy='34' rx='22' ry='16' fill='%23a6683f' stroke='%23f3c46b' stroke-width='2'/%3E%3Cpath d='M16 35h32' stroke='%23241208' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='35' r='3' fill='%23241208'/%3E%3Ccircle cx='46' cy='35' r='3' fill='%23241208'/%3E%3C/svg%3E"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "电子木鱼 · 功德与财运",
+        "description": "打开即玩的 Web 3D 电子木鱼解压小玩具，支持功德与财运双模式切换、实时合成音效与损友式安慰文案。",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "zh-CN",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "RustFisher",
+          "url": "https://blog.rustfisher.com/showcase/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        }
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-75DW9T0QB0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-75DW9T0QB0');
+    </script>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7286632197002340"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" crossorigin src="./assets/index-DMCe-iQz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DoJ_GhQT.css">
+  </head>
+  <body data-theme="merit">
+    <div id="app">
+      <div class="ambient-bg" aria-hidden="true"></div>
+      <div id="canvas-container" class="canvas-container"></div>
+      <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        class="about-trigger"
+        id="btn-about"
+        aria-label="关于此页面"
+        aria-haspopup="dialog"
+        aria-controls="about-modal"
+      >
+        关于
+      </button>
+
+      <header class="hud-top">
+        <nav class="tab-switcher" role="tablist" aria-label="木鱼模式切换">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-tab="merit"
+          >
+            <span class="tab-dot"></span>功德
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-tab="wealth"
+          >
+            <span class="tab-dot"></span>财运
+          </button>
+          <span class="tab-indicator" aria-hidden="true"></span>
+        </nav>
+
+        <div class="counter-panel">
+          <div class="counter-label" id="counter-label">赛博功德</div>
+          <div class="counter-value" id="counter-value">0</div>
+          <div class="counter-meta">
+            <span>今日 <strong id="today-value">0</strong></span>
+            <span class="meta-sep">·</span>
+            <span>连击 <strong id="combo-value">0</strong></span>
+            <span class="meta-badge is-hidden" id="crit-badge">暴击</span>
+          </div>
+        </div>
+      </header>
+
+      <footer class="hud-bottom">
+        <div class="controls-bar">
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="btn-mute"
+            aria-label="静音切换"
+            title="静音 / 开启声音"
+          >
+            <span class="ctrl-icon" id="mute-icon">🔊</span>
+            <span class="ctrl-text" id="mute-text">音效</span>
+          </button>
+
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="btn-auto"
+            aria-label="自动代敲"
+            title="切换自动代敲速度"
+          >
+            <span class="ctrl-icon">⚡</span>
+            <span class="ctrl-text" id="auto-text">自动: 关</span>
+          </button>
+
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="btn-reset"
+            aria-label="重置当前模式计数"
+            title="重置计数"
+          >
+            <span class="ctrl-icon">↺</span>
+            <span class="ctrl-text" id="reset-text">重置</span>
+          </button>
+
+          <a
+            class="ctrl-btn"
+            href="https://blog.rustfisher.com/showcase/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="更多演示"
+            title="查看更多演示"
+          >
+            <span class="ctrl-icon">↗</span>
+            <span class="ctrl-text">更多演示</span>
+          </a>
+        </div>
+        <p class="hint-text">点击木鱼或按 <kbd>Space</kbd> 敲击 · 拖拽空白处旋转视角</p>
+      </footer>
+
+      <div id="about-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="about-title">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h2 id="about-title" class="modal-title">关于 · 电子木鱼</h2>
+            <button type="button" class="modal-close" id="btn-about-close" aria-label="关闭关于弹窗">×</button>
+          </div>
+          <p class="modal-intro">
+            一个纯图一乐的 <strong>Web 3D 赛博摸鱼解压小玩具</strong>。每敲一下弹出一句损友式安慰与定制音效，适合工位放空、发泄或随手听个响。
+          </p>
+          <ul class="modal-features">
+            <li><strong>双模式联动</strong>：切换「功德 / 财运」，材质、灯光、粒子、音效与文案同步变化。</li>
+            <li><strong>零资产实时合成</strong>：3D 木鱼、木纹贴图与木鱼/叮声音效均由浏览器纯代码生成，打开即玩。</li>
+            <li><strong>手感与彩蛋</strong>：木鱼槌挥落回弹、暴击微震与连击保底，防重复毒鸡汤文案。</li>
+            <li><strong>纯本地保存</strong>：计数与静音偏好仅保存在当前浏览器 <code>localStorage</code>，不收集个人计数数据。</li>
+          </ul>
+          <p class="modal-tip">
+            操作提示：点击木鱼或按 <kbd>Space</kbd> 敲击 · 拖拽空白处旋转视角 · 按 <kbd>Esc</kbd> 关闭本窗口
+          </p>
+          <div class="modal-footer">
+            <span class="modal-tech">Three.js · TypeScript · Web Audio API</span>
+            <a
+              class="modal-link"
+              href="https://blog.rustfisher.com/showcase/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              更多演示 ↗
+            </a>
+          </div>
+          <div class="modal-ad">
+            <!-- webdemo-2026-12-10 -->
+            <ins
+              class="adsbygoogle"
+              style="display: block"
+              data-ad-client="ca-pub-7286632197002340"
+              data-ad-slot="1978117332"
+              data-ad-format="auto"
+              data-full-width-responsive="true"
+            ></ins>
+          </div>
+        </div>
+      </div>
+
+      <div id="context-lost-banner" class="context-lost-banner is-hidden" role="alert">
+        3D 渲染上下文已丢失，请刷新页面恢复。
+      </div>
+      <noscript>
+        <p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#0e0907;color:#f9efe1;text-align:center;font-family:sans-serif;z-index:99;">
+          电子木鱼需要启用 JavaScript 才能渲染 3D 场景与播放合成音效。
+        </p>
+      </noscript>
+    </div>
+
+  </body>
+</html>
